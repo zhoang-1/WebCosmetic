@@ -1,0 +1,475 @@
+﻿@{
+    ViewData["Title"] = "Trang Chủ";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/styde.css" />
+}
+
+<div id="heroCarousel"
+     class="carousel slide hero-slider"
+     data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        <button type="button"
+                data-bs-target="#heroCarousel"
+                data-bs-slide-to="0"
+                class="active"></button>
+        <button type="button"
+                data-bs-target="#heroCarousel"
+                data-bs-slide-to="1"></button>
+        <button type="button"
+                data-bs-target="#heroCarousel"
+                data-bs-slide-to="2"></button>
+    </div>
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <div class="hero-slide"
+                 style="
+                    background-image: linear-gradient(
+                    135deg,#6bb241 0%,#4a8c2a 100%);
+            ">
+                <div class="hero-content">
+                    <h1>Vẻ Đẹp Từ Thiên Nhiên</h1>
+                    <p class="fs-5">Khám phá bí mật làm đẹp từ đảo Jeju</p>
+                    <button class="btn btn-primary-custom mt-3">Khám phá ngay</button>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="hero-slide"
+                 style="
+              background-image: linear-gradient(
+                135deg,
+                #4a8c2a 0%,
+                #6bb241 100%
+              );
+            ">
+                <div class="hero-content">
+                    <h1>Bộ Sưu Tập Mới</h1>
+                    <p class="fs-5">Chăm sóc da hoàn hảo với công thức thiên nhiên</p>
+                    <button class="btn btn-primary-custom mt-3">Mua sắm ngay</button>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="hero-slide"
+                 style="
+              background-image: linear-gradient(
+                135deg,
+                #6bb241 0%,
+                #8bc34a 100%
+              );
+            ">
+                <div class="hero-content">
+                    <h1>Ưu Đãi Đặc Biệt</h1>
+                    <p class="fs-5">Giảm giá lên đến 30% cho sản phẩm chăm sóc da</p>
+                    <button class="btn btn-primary-custom mt-3">Xem ưu đãi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev"
+            type="button"
+            data-bs-target="#heroCarousel"
+            data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next"
+            type="button"
+            data-bs-target="#heroCarousel"
+            data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+<!-- Categories -->
+<section class="container" id="categories">
+    <div class="section-title">
+        <h2>Danh Mục Sản Phẩm</h2>
+    </div>
+    <div class="row">
+        <a class="col-md-4" href="/skin-care">
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=500"
+                     alt="Skincare" />
+                <div class="category-overlay">
+                    <h3>Chăm Sóc Da</h3>
+                    <p>Sản phẩm dưỡng da thiên nhiên</p>
+                </div>
+            </div>
+        </a>
+        <a class="col-md-4" href="/make-up">
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500"
+                     alt="Makeup" />
+                <div class="category-overlay">
+                    <h3>Trang Điểm</h3>
+                    <p>Make-up tự nhiên, an toàn</p>
+                </div>
+            </div>
+        </a>
+        <a class="col-md-4" href="/mask">
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500"
+                     alt="Masks" />
+                <div class="category-overlay">
+                    <h3>Mặt Nạ</h3>
+                    <p>Mặt nạ dưỡng da cao cấp</p>
+                </div>
+            </div>
+        </a>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="container" id="products">
+    <div class="section-title">
+        <h2>Sản Phẩm Nổi Bật</h2>
+    </div>
+
+    <!-- <div class="product-tabs">
+      <div class="product-tab active">Tất cả</div>
+      <div class="product-tab">Mới nhất</div>
+      <div class="product-tab">Bán chạy</div>
+      <div class="product-tab">Giảm giá</div>
+    </div> -->
+
+    <div class="row">
+        <div class="col-lg-3 col-md-6">
+            <div class="product-card position-relative">
+                <span class="badge-bestseller">BÁN CHẠY</span>
+                <span class="badge-sale">-20%</span>
+                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400"
+                     alt="Product" />
+                <div class="product-title">Kem Dưỡng Ẩm Green Tea Seed</div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="rating-count">(4.5/5 - 234 đánh giá)</span>
+                </div>
+                <div class="product-price">
+                    320.000đ
+                    <span class="old-price">400.000đ</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="product-card position-relative">
+                <span class="badge-new">MỚI</span>
+                <img src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=400"
+                     alt="Product" />
+                <div class="product-title">Sữa Rửa Mặt Trà Xanh</div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span class="rating-count">(4.0/5 - 156 đánh giá)</span>
+                </div>
+                <div class="product-price">180.000đ</div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="product-card position-relative">
+                <span class="badge-sale">-15%</span>
+                <img src="https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?w=400"
+                     alt="Product" />
+                <div class="product-title">Mặt Nạ Volcano Pore</div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="rating-count">(5.0/5 - 189 đánh giá)</span>
+                </div>
+                <div class="product-price">
+                    255.000đ
+                    <span class="old-price">300.000đ</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="product-card position-relative">
+                <span class="badge-bestseller">BÁN CHẠY</span>
+                <img src="https://images.unsplash.com/photo-1617897903246-719242758050?w=400"
+                     alt="Product" />
+                <div class="product-title">Serum Dưỡng Trắng Da</div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="rating-count">(4.8/5 - 312 đánh giá)</span>
+                </div>
+                <div class="product-price">450.000đ</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-lg-3 col-md-6">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1556228852-80d88bbb42f3?w=400"
+                     alt="Product" />
+                <div class="product-title">Toner Cân Bằng Da</div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span class="rating-count">(4.2/5 - 145 đánh giá)</span>
+                </div>
+                <div class="product-price">220.000đ</div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="product-card position-relative">
+                <span class="badge-sale">-25%</span>
+                <img src="https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?w=400"
+                     alt="Product" />
+                <div class="product-title">Kem Chống Nắng SPF 50+</div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="rating-count">(4.9/5 - 428 đánh giá)</span>
+                </div>
+                <div class="product-price">
+                    300.000đ
+                    <span class="old-price">400.000đ</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="product-card position-relative">
+                <span class="badge-new">MỚI</span>
+                <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400"
+                     alt="Product" />
+                <div class="product-title">Gel Rửa Mặt Làm Sạch Sâu</div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="rating-count">(4.6/5 - 198 đánh giá)</span>
+                </div>
+                <div class="product-price">195.000đ</div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="product-card position-relative">
+                <span class="badge-bestseller">BÁN CHẠY</span>
+                <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=400"
+                     alt="Product" />
+                <div class="product-title">Nước Tẩy Trang Không Cồn</div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="rating-count">(4.7/5 - 267 đánh giá)</span>
+                </div>
+                <div class="product-price">170.000đ</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sale Products Section -->
+<section class="container mt-5" id="sale-products">
+    <div class="section-title">
+        <h2>🔥 Giảm Giá Đặc Biệt</h2>
+    </div>
+    <div class="row">
+        <div class="col-lg-3 col-md-6">
+            <div class="product-card position-relative">
+                <span class="badge-sale">-30%</span>
+                <img src="https://images.unsplash.com/photo-1556228852-80d88bbb42f3?w=400"
+                     alt="Product" />
+                <div class="product-title">Bộ Dưỡng Da Green Tea</div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="rating-count">(4.5/5 - 178 đánh giá)</span>
+                </div>
+                <div class="product-price">
+                    700.000đ
+                    <span class="old-price">1.000.000đ</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="product-card position-relative">
+                <span class="badge-sale">-40%</span>
+                <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400"
+                     alt="Product" />
+                <div class="product-title">Set Mặt Nạ 10 Miếng</div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="rating-count">(4.8/5 - 345 đánh giá)</span>
+                </div>
+                <div class="product-price">
+                    180.000đ
+                    <span class="old-price">300.000đ</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="product-card position-relative">
+                <span class="badge-sale">-35%</span>
+                <img src="https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?w=400"
+                     alt="Product" />
+                <div class="product-title">Kem Dưỡng Mắt Chống Lão Hóa</div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span class="rating-count">(4.3/5 - 156 đánh giá)</span>
+                </div>
+                <div class="product-price">
+                    325.000đ
+                    <span class="old-price">500.000đ</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="product-card position-relative">
+                <span class="badge-sale">-25%</span>
+                <img src="https://images.unsplash.com/photo-1617897903246-719242758050?w=400"
+                     alt="Product" />
+                <div class="product-title">Tinh Chất Dưỡng Ẩm Cao Cấp</div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="rating-count">(4.7/5 - 289 đánh giá)</span>
+                </div>
+                <div class="product-price">
+                    375.000đ
+                    <span class="old-price">500.000đ</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Products Section -->
+<section class="container mt-5" id="popular-products">
+    <div class="section-title">
+        <h2>💚 Sản Phẩm Được Yêu Thích</h2>
+    </div>
+    <div class="row">
+        <div class="col-lg-3 col-md-6">
+            <div class="product-card position-relative">
+                <span class="badge-bestseller">TOP 1</span>
+                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400"
+                     alt="Product" />
+                <div class="product-title">Sữa Dưỡng Thể Trà Xanh</div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="rating-count">(5.0/5 - 567 đánh giá)</span>
+                </div>
+                <div class="product-price">280.000đ</div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="product-card position-relative">
+                <span class="badge-bestseller">TOP 2</span>
+                <img src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=400"
+                     alt="Product" />
+                <div class="product-title">Kem Chống Nắng Không Nhờn</div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="rating-count">(4.9/5 - 523 đánh giá)</span>
+                </div>
+                <div class="product-price">350.000đ</div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="product-card position-relative">
+                <span class="badge-bestseller">TOP 3</span>
+                <img src="https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?w=400"
+                     alt="Product" />
+                <div class="product-title">Essence Làm Sáng Da</div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="rating-count">(4.8/5 - 445 đánh giá)</span>
+                </div>
+                <div class="product-price">420.000đ</div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="product-card position-relative">
+                <span class="badge-bestseller">TOP 4</span>
+                <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=400"
+                     alt="Product" />
+                <div class="product-title">Xịt Khoáng Dưỡng Ẩm 24h</div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="rating-count">(4.6/5 - 398 đánh giá)</span>
+                </div>
+                <div class="product-price">190.000đ</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Promo Banner -->
+<div class="promo-banner">
+    <div class="container">
+        <h2>Ưu Đãi Đặc Biệt Mùa Hè</h2>
+        <p class="fs-5">
+            Giảm giá lên đến 30% cho toàn bộ sản phẩm chăm sóc da
+        </p>
+        <button class="btn btn-light btn-lg mt-3">Mua ngay</button>
+    </div>
+</div>
+
+<!-- Newsletter -->
+<section class="newsletter">
+    <div class="container">
+        <h3>Đăng Ký Nhận Tin</h3>
+        <p>Nhận thông tin về sản phẩm mới và ưu đãi đặc biệt</p>
+        <div class="newsletter-form">
+            <input type="email" placeholder="Nhập email của bạn..." />
+            <button>Đăng ký</button>
+        </div>
+    </div>
+</section>

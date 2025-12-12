@@ -1,0 +1,553 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "Admin Cài Đặt";
+}
+
+<!-- Main Content -->
+<div class="">
+  
+    <!-- Settings Navigation -->
+    <div class="settings-nav">
+        <ul class="nav nav-tabs" id="settingsTabs">
+            <li class="nav-item">
+                <a class="nav-link active" data-bs-toggle="tab" href="#general">
+                    <i class="fas fa-cog me-2"></i>
+                    <span class="d-none d-md-inline">Tổng Quan</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#store">
+                    <i class="fas fa-store me-2"></i>
+                    <span class="d-none d-md-inline">Cửa Hàng</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#payment">
+                    <i class="fas fa-credit-card me-2"></i>
+                    <span class="d-none d-md-inline">Thanh Toán</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#shipping">
+                    <i class="fas fa-shipping-fast me-2"></i>
+                    <span class="d-none d-md-inline">Vận Chuyển</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#notifications">
+                    <i class="fas fa-bell me-2"></i>
+                    <span class="d-none d-md-inline">Thông Báo</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#backup">
+                    <i class="fas fa-database me-2"></i>
+                    <span class="d-none d-md-inline">Sao Lưu</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Settings Content -->
+    <div class="tab-content" id="settingsContent">
+        <!-- General Settings -->
+        <div class="tab-pane fade show active" id="general">
+            <div class="settings-content">
+                <div class="settings-section">
+                    <div class="section-header">
+                        <div>
+                            <h3 class="section-title">Thông Tin Website</h3>
+                            <p class="section-description">Cài đặt thông tin cơ bản của website</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="setting-card">
+                            <div class="setting-header">
+                                <div>
+                                    <div class="setting-title">Tên Website</div>
+                                    <div class="setting-description">Tên hiển thị của cửa hàng</div>
+                                </div>
+                                <div class="setting-icon">
+                                    <i class="fas fa-globe"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" class="form-control" value="Beauty Cosmetics">
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <div class="setting-header">
+                                <div>
+                                    <div class="setting-title">Logo Website</div>
+                                    <div class="setting-description">Logo hiển thị trên website</div>
+                                </div>
+                                <div class="setting-icon">
+                                    <i class="fas fa-image"></i>
+                                </div>
+                            </div>
+                            <div class="file-upload">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Kéo thả file hoặc click để tải lên</p>
+                                <small class="text-muted">PNG, JPG, SVG (Max 2MB)</small>
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <div class="setting-header">
+                                <div>
+                                    <div class="setting-title">Màu Chủ Đạo</div>
+                                    <div class="setting-description">Màu sắc chính của website</div>
+                                </div>
+                                <div class="setting-icon">
+                                    <i class="fas fa-palette"></i>
+                                </div>
+                            </div>
+                            <div class="color-picker">
+                                <div class="color-preview" style="background-color: #e83e8c;"></div>
+                                <input type="color" class="form-control" value="#e83e8c" style="height: 40px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <div class="section-header">
+                        <div>
+                            <h3 class="section-title">Cài Đặt Chung</h3>
+                            <p class="section-description">Các cài đặt hệ thống quan trọng</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Ngôn ngữ</label>
+                                <select class="form-select">
+                                    <option selected>Tiếng Việt</option>
+                                    <option>English</option>
+                                    <option>中文</option>
+                                    <option>日本語</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Múi giờ</label>
+                                <select class="form-select">
+                                    <option selected>(UTC+07:00) Bangkok, Hanoi, Jakarta</option>
+                                    <option>(UTC+08:00) Beijing, Singapore, Kuala Lumpur</option>
+                                    <option>(UTC+09:00) Tokyo, Seoul</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Đơn vị tiền tệ</label>
+                                <select class="form-select">
+                                    <option selected>VND - Vietnamese Dong</option>
+                                    <option>USD - US Dollar</option>
+                                    <option>EUR - Euro</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="maintenanceMode" checked>
+                                <label class="form-check-label" for="maintenanceMode">
+                                    Chế độ bảo trì
+                                </label>
+                            </div>
+                            <small class="form-text">Kích hoạt chế độ bảo trì để ẩn website với khách truy cập</small>
+
+                            <div class="form-check mt-3">
+                                <input class="form-check-input" type="checkbox" id="userRegistration" checked>
+                                <label class="form-check-label" for="userRegistration">
+                                    Cho phép đăng ký người dùng
+                                </label>
+                            </div>
+
+                            <div class="form-check mt-3">
+                                <input class="form-check-input" type="checkbox" id="productReviews">
+                                <label class="form-check-label" for="productReviews">
+                                    Cho phép đánh giá sản phẩm
+                                </label>
+                            </div>
+
+                            <div class="form-check mt-3">
+                                <input class="form-check-input" type="checkbox" id="inventoryTracking" checked>
+                                <label class="form-check-label" for="inventoryTracking">
+                                    Theo dõi tồn kho tự động
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-end">
+                    <button class="btn-admin btn-outline me-2">
+                        <i class="fas fa-times"></i> Hủy Bỏ
+                    </button>
+                    <button class="btn-admin btn-primary">
+                        <i class="fas fa-save"></i> Lưu Thay Đổi
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Store Settings -->
+        <div class="tab-pane fade" id="store">
+            <div class="settings-content">
+                <div class="settings-section">
+                    <div class="section-header">
+                        <div>
+                            <h3 class="section-title">Thông Tin Cửa Hàng</h3>
+                            <p class="section-description">Thông tin liên hệ và địa chỉ cửa hàng</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Tên cửa hàng</label>
+                                <input type="text" class="form-control" value="Beauty Cosmetics">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" value="info@beautycosmetics.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Số điện thoại</label>
+                                <input type="tel" class="form-control" value="(028) 1234 5678">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Địa chỉ</label>
+                                <input type="text" class="form-control" value="123 Nguyễn Văn Linh">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Thành phố</label>
+                                <input type="text" class="form-control" value="TP.HCM">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Mã bưu điện</label>
+                                <input type="text" class="form-control" value="700000">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <div class="section-header">
+                        <div>
+                            <h3 class="section-title">Giờ Làm Việc</h3>
+                            <p class="section-description">Thiết lập giờ mở cửa của cửa hàng</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Giờ mở cửa</label>
+                                <input type="time" class="form-control" value="08:00">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Giờ đóng cửa</label>
+                                <input type="time" class="form-control" value="22:00">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="sundayOpen">
+                        <label class="form-check-label" for="sundayOpen">
+                            Mở cửa Chủ Nhật
+                        </label>
+                    </div>
+                </div>
+
+                <div class="text-end">
+                    <button class="btn-admin btn-primary">
+                        <i class="fas fa-save"></i> Lưu Cài Đặt Cửa Hàng
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Settings -->
+        <div class="tab-pane fade" id="payment">
+            <div class="settings-content">
+                <div class="settings-section">
+                    <div class="section-header">
+                        <div>
+                            <h3 class="section-title">Phương Thức Thanh Toán</h3>
+                            <p class="section-description">Kích hoạt và cấu hình các phương thức thanh toán</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="setting-card">
+                            <div class="setting-header">
+                                <div>
+                                    <div class="setting-title">Thẻ Tín Dụng</div>
+                                    <div class="setting-description">Chấp nhận thanh toán qua thẻ Visa, Mastercard</div>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="creditCard" checked>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Merchant ID</label>
+                                <input type="text" class="form-control" placeholder="Nhập Merchant ID">
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <div class="setting-header">
+                                <div>
+                                    <div class="setting-title">Ví MoMo</div>
+                                    <div class="setting-description">Thanh toán qua ứng dụng MoMo</div>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="momo" checked>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Partner Code</label>
+                                <input type="text" class="form-control" placeholder="Nhập Partner Code">
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <div class="setting-header">
+                                <div>
+                                    <div class="setting-title">ZaloPay</div>
+                                    <div class="setting-description">Thanh toán qua ứng dụng ZaloPay</div>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="zalopay">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <div class="setting-header">
+                                <div>
+                                    <div class="setting-title">COD</div>
+                                    <div class="setting-description">Thanh toán khi nhận hàng</div>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="cod" checked>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phí COD</label>
+                                <input type="number" class="form-control" value="0" min="0">
+                                <small class="form-text">Để 0 nếu miễn phí COD</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-end">
+                    <button class="btn-admin btn-primary">
+                        <i class="fas fa-save"></i> Lưu Cài Đặt Thanh Toán
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Backup Settings -->
+        <div class="tab-pane fade" id="backup">
+            <div class="settings-content">
+                <div class="settings-section">
+                    <div class="section-header">
+                        <div>
+                            <h3 class="section-title">Sao Lưu Dữ Liệu</h3>
+                            <p class="section-description">Quản lý sao lưu và khôi phục dữ liệu hệ thống</p>
+                        </div>
+                    </div>
+
+                    <div class="backup-options">
+                        <div class="backup-card">
+                            <div class="backup-icon">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <h5>Sao Lưu Thủ Công</h5>
+                            <p class="text-muted">Tạo bản sao lưu ngay lập tức</p>
+                            <button class="btn-admin btn-outline w-100">
+                                <i class="fas fa-download"></i> Tạo Sao Lưu
+                            </button>
+                        </div>
+
+                        <div class="backup-card">
+                            <div class="backup-icon">
+                                <i class="fas fa-upload"></i>
+                            </div>
+                            <h5>Khôi Phục</h5>
+                            <p class="text-muted">Khôi phục từ bản sao lưu</p>
+                            <button class="btn-admin btn-outline w-100">
+                                <i class="fas fa-upload"></i> Khôi Phục
+                            </button>
+                        </div>
+
+                        <div class="backup-card">
+                            <div class="backup-icon">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <h5>Sao Lưu Đám Mây</h5>
+                            <p class="text-muted">Đồng bộ với Google Drive</p>
+                            <button class="btn-admin btn-outline w-100">
+                                <i class="fas fa-sync"></i> Đồng Bộ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <div class="section-header">
+                        <div>
+                            <h3 class="section-title">Sao Lưu Tự Động</h3>
+                            <p class="section-description">Cấu hình sao lưu tự động định kỳ</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Tần suất sao lưu</label>
+                                <select class="form-select">
+                                    <option>Hàng ngày</option>
+                                    <option selected>Hàng tuần</option>
+                                    <option>Hàng tháng</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Giờ sao lưu</label>
+                                <input type="time" class="form-control" value="02:00">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="autoBackup" checked>
+                                <label class="form-check-label" for="autoBackup">
+                                    Kích hoạt sao lưu tự động
+                                </label>
+                            </div>
+
+                            <div class="form-check mt-3">
+                                <input class="form-check-input" type="checkbox" id="backupEmail">
+                                <label class="form-check-label" for="backupEmail">
+                                    Gửi email thông báo sau khi sao lưu
+                                </label>
+                            </div>
+
+                            <div class="form-check mt-3">
+                                <input class="form-check-input" type="checkbox" id="backupCloud">
+                                <label class="form-check-label" for="backupCloud">
+                                    Tự động tải lên đám mây
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <div class="section-header">
+                        <div>
+                            <h3 class="section-title">Lịch Sử Sao Lưu</h3>
+                            <p class="section-description">Các bản sao lưu gần đây</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Ngày</th>
+                                    <th>Loại</th>
+                                    <th>Kích thước</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>15/03/2024 02:00</td>
+                                    <td>Tự động</td>
+                                    <td>45.2 MB</td>
+                                    <td><span class="badge bg-success">Thành công</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>08/03/2024 02:00</td>
+                                    <td>Tự động</td>
+                                    <td>44.8 MB</td>
+                                    <td><span class="badge bg-success">Thành công</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- System Status -->
+    <div class="system-status">
+        <div class="section-header">
+            <h3 class="section-title">Trạng Thái Hệ Thống</h3>
+        </div>
+
+        <div class="status-grid">
+            <div class="status-card">
+                <div class="status-value">99.8%</div>
+                <div class="status-label">Uptime</div>
+            </div>
+            <div class="status-card">
+                <div class="status-value">2.4s</div>
+                <div class="status-label">Thời gian phản hồi</div>
+            </div>
+            <div class="status-card">
+                <div class="status-value">156</div>
+                <div class="status-label">Người dùng online</div>
+            </div>
+            <div class="status-card">
+                <div class="status-value">45.2%</div>
+                <div class="status-label">Sử dụng CPU</div>
+            </div>
+        </div>
+
+        <div class="text-end">
+            <button class="btn-admin btn-outline me-2">
+                <i class="fas fa-redo"></i> Làm Mới
+            </button>
+            <button class="btn-admin btn-danger">
+                <i class="fas fa-power-off"></i> Khởi Động Lại
+            </button>
+        </div>
+    </div>
+</div>
+<!-- Bootstrap JS Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="~/js/adminCaiDat.js"></script>

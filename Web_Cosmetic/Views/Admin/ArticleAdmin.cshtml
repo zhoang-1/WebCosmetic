@@ -1,0 +1,422 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "Admin Bài Viết";
+}
+
+<div class="">
+    <!-- Header -->
+
+    <!-- Posts Header -->
+    <div class="posts-header">
+        <div class="posts-title">
+            <h2>Tất Cả Bài Viết</h2>
+            <p class="text-muted mb-0">Hiển thị 156 bài viết</p>
+        </div>
+        <div class="posts-actions">
+            <button class="btn-admin btn-outline">
+                <i class="fas fa-download"></i> Xuất Excel
+            </button>
+            <button class="btn-admin btn-primary">
+                <i class="fas fa-plus"></i> Viết Bài Mới
+            </button>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card stat-published">
+            <div class="stat-number">124</div>
+            <div class="stat-label">Đã Xuất Bản</div>
+        </div>
+        <div class="stat-card stat-draft">
+            <div class="stat-number">18</div>
+            <div class="stat-label">Bản Nháp</div>
+        </div>
+        <div class="stat-card stat-views">
+            <div class="stat-number">45.8K</div>
+            <div class="stat-label">Lượt Xem</div>
+        </div>
+        <div class="stat-card stat-categories">
+            <div class="stat-number">12</div>
+            <div class="stat-label">Danh Mục</div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <div class="action-card">
+            <div class="action-icon">
+                <i class="fas fa-edit"></i>
+            </div>
+            <h4>Viết Bài Mới</h4>
+            <p>Tạo bài viết mới cho blog</p>
+        </div>
+        <div class="action-card">
+            <div class="action-icon">
+                <i class="fas fa-folder"></i>
+            </div>
+            <h4>Quản Lý Danh Mục</h4>
+            <p>Thêm, sửa danh mục bài viết</p>
+        </div>
+        <div class="action-card">
+            <div class="action-icon">
+                <i class="fas fa-tags"></i>
+            </div>
+            <h4>Quản Lý Thẻ</h4>
+            <p>Quản lý thẻ tag bài viết</p>
+        </div>
+        <div class="action-card">
+            <div class="action-icon">
+                <i class="fas fa-comments"></i>
+            </div>
+            <h4>Quản Lý Bình Luận</h4>
+            <p>Kiểm duyệt bình luận</p>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-card">
+        <div class="filter-row">
+            <div class="form-group">
+                <label class="form-label">Tìm kiếm bài viết</label>
+                <input type="text" class="form-control" placeholder="Nhập tiêu đề hoặc nội dung...">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Danh mục</label>
+                <select class="form-select">
+                    <option>Tất cả danh mục</option>
+                    <option>Chăm Sóc Da</option>
+                    <option>Trang Điểm</option>
+                    <option>Chăm Sóc Tóc</option>
+                    <option>Xu Hướng</option>
+                    <option>Kiến Thức</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Trạng thái</label>
+                <select class="form-select">
+                    <option>Tất cả trạng thái</option>
+                    <option>Đã xuất bản</option>
+                    <option>Bản nháp</option>
+                    <option>Lên lịch</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Tác giả</label>
+                <select class="form-select">
+                    <option>Tất cả tác giả</option>
+                    <option>Nguyễn Thị Minh</option>
+                    <option>Trần Văn Hùng</option>
+                    <option>Lê Thị Hương</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Toggle -->
+    <div class="view-toggle">
+        <button class="view-btn active" data-view="grid">
+            <i class="fas fa-th"></i>
+        </button>
+        <button class="view-btn" data-view="table">
+            <i class="fas fa-list"></i>
+        </button>
+    </div>
+
+    <!-- Posts Content -->
+    <div class="table-card">
+        <!-- Grid View -->
+        <div class="posts-grid" id="gridView">
+            <!-- Post 1 -->
+            <div class="post-card">
+                <div class="post-image">
+                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Chăm sóc da mùa hè">
+                    <div class="post-badge">Nổi bật</div>
+                    <div class="post-actions">
+                        <button class="btn-action">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-action">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <div class="post-category">Chăm Sóc Da</div>
+                    <h3 class="post-title">Bí Quyết Chăm Sóc Da Mùa Hè: Bảo Vệ Và Dưỡng Ẩm Hiệu Quả</h3>
+                    <p class="post-excerpt">Mùa hè với nắng nóng và độ ẩm cao có thể gây hại cho làn da. Khám phá bí quyết chăm sóc da hiệu quả trong mùa hè này...</p>
+
+                    <div class="post-meta">
+                        <div class="post-author">
+                            <div class="author-avatar">NM</div>
+                            <span>Nguyễn Thị Minh</span>
+                        </div>
+                        <div class="post-stats">
+                            <div class="stat-item">
+                                <i class="far fa-eye"></i>
+                                <span>1.2K</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="far fa-comment"></i>
+                                <span>24</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="post-footer">
+                        <small class="text-muted">15/03/2024</small>
+                        <span class="status-badge status-published">Đã xuất bản</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post 2 -->
+            <div class="post-card">
+                <div class="post-image">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Xu hướng làm đẹp">
+                    <div class="post-actions">
+                        <button class="btn-action">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-action">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <div class="post-category">Xu Hướng</div>
+                    <h3 class="post-title">Xu Hướng Làm Đẹp 2024: Tối Giản Và Bền Vững</h3>
+                    <p class="post-excerpt">Khám phá những xu hướng làm đẹp đang thống trị năm 2024, từ phong cách trang điểm tối giản đến các sản phẩm chăm sóc da bền vững...</p>
+
+                    <div class="post-meta">
+                        <div class="post-author">
+                            <div class="author-avatar">TH</div>
+                            <span>Trần Văn Hùng</span>
+                        </div>
+                        <div class="post-stats">
+                            <div class="stat-item">
+                                <i class="far fa-eye"></i>
+                                <span>2.1K</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="far fa-comment"></i>
+                                <span>45</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="post-footer">
+                        <small class="text-muted">12/03/2024</small>
+                        <span class="status-badge status-published">Đã xuất bản</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post 3 -->
+            <div class="post-card">
+                <div class="post-image">
+                    <img src="https://images.unsplash.com/photo-1570194065650-2c9c2bc6a636?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Quy trình skincare">
+                    <div class="post-badge">Mới</div>
+                    <div class="post-actions">
+                        <button class="btn-action">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-action">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <div class="post-category">Kiến Thức</div>
+                    <h3 class="post-title">Xây Dựng Quy Trình Skincare Hiệu Quả Cho Từng Loại Da</h3>
+                    <p class="post-excerpt">Hướng dẫn chi tiết xây dựng quy trình chăm sóc da phù hợp với từng loại da: da dầu, da khô, da hỗn hợp và da nhạy cảm...</p>
+
+                    <div class="post-meta">
+                        <div class="post-author">
+                            <div class="author-avatar">LH</div>
+                            <span>Lê Thị Hương</span>
+                        </div>
+                        <div class="post-stats">
+                            <div class="stat-item">
+                                <i class="far fa-eye"></i>
+                                <span>856</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="far fa-comment"></i>
+                                <span>18</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="post-footer">
+                        <small class="text-muted">10/03/2024</small>
+                        <span class="status-badge status-draft">Bản nháp</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post 4 -->
+            <div class="post-card">
+                <div class="post-image">
+                    <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Chăm sóc tóc">
+                    <div class="post-actions">
+                        <button class="btn-action">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-action">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <div class="post-category">Chăm Sóc Tóc</div>
+                    <h3 class="post-title">Bí Quyết Chăm Sóc Tóc Mùa Hè: Bảo Vệ Tóc Khỏi Hư Tổn</h3>
+                    <p class="post-excerpt">Mùa hè nắng nóng có thể khiến tóc khô xơ và hư tổn. Khám phá cách chăm sóc tóc hiệu quả để giữ mái tóc luôn khỏe đẹp...</p>
+
+                    <div class="post-meta">
+                        <div class="post-author">
+                            <div class="author-avatar">PB</div>
+                            <span>Phạm Quốc Bảo</span>
+                        </div>
+                        <div class="post-stats">
+                            <div class="stat-item">
+                                <i class="far fa-eye"></i>
+                                <span>654</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="far fa-comment"></i>
+                                <span>12</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="post-footer">
+                        <small class="text-muted">08/03/2024</small>
+                        <span class="status-badge status-scheduled">Lên lịch</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table View -->
+        <div class="table-responsive d-none" id="tableView">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Bài Viết</th>
+                        <th>Danh Mục</th>
+                        <th>Tác Giả</th>
+                        <th>Ngày Đăng</th>
+                        <th>Lượt Xem</th>
+                        <th>Bình Luận</th>
+                        <th>Trạng Thái</th>
+                        <th>Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="post-row-image me-3">
+                                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Chăm sóc da">
+                                </div>
+                                <div>
+                                    <div class="fw-bold">Bí Quyết Chăm Sóc Da Mùa Hè</div>
+                                    <small class="text-muted">15/03/2024</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Chăm Sóc Da</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="author-avatar me-2">NM</div>
+                                <span>Nguyễn Thị Minh</span>
+                            </div>
+                        </td>
+                        <td>15/03/2024</td>
+                        <td>1,245</td>
+                        <td>24</td>
+                        <td>
+                            <span class="status-badge status-published">Đã xuất bản</span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-action btn-edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-action btn-delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="post-row-image me-3">
+                                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Xu hướng">
+                                </div>
+                                <div>
+                                    <div class="fw-bold">Xu Hướng Làm Đẹp 2024</div>
+                                    <small class="text-muted">12/03/2024</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Xu Hướng</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="author-avatar me-2">TH</div>
+                                <span>Trần Văn Hùng</span>
+                            </div>
+                        </td>
+                        <td>12/03/2024</td>
+                        <td>2,156</td>
+                        <td>45</td>
+                        <td>
+                            <span class="status-badge status-published">Đã xuất bản</span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-action btn-edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-action btn-delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <nav aria-label="Page navigation">
+            <ul class="pagination">
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
+                        <i class="fas fa-chevron-left"></i>
+                    </a>
+                </li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item">
+                    <a class="page-link" href="#">
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>
+<!-- Bootstrap JS Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="~/js/adminBaiViet.js"></script>

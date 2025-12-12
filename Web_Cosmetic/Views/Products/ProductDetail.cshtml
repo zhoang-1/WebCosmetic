@@ -1,0 +1,170 @@
+﻿@model Web_Cosmetic.Models.Entities.SanPham
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = Model.TenSanPham;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/ChiTietSanPham.css">
+}
+
+<div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a href="/san-pham">Sản phẩm</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.TenSanPham</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Hình ảnh sản phẩm -->
+        <div class="col-lg-6">
+            <div class="product-detail-card">
+                <img id="main-product-image"
+                     src="@Model.HinhAnh"
+                     alt="@Model.TenSanPham"
+                     class="product-image-main" />
+
+                <div class="product-thumbnails">
+                    @foreach (var img in Model.HinhAnhSanPhams)
+                    {
+                        <img src="@Url.Content(img.DuongDan.Trim().Replace("\u00A0", ""))"
+                             alt="@Model.TenSanPham"
+                             class="product-thumbnail"
+                             data-image="@Url.Content(img.DuongDan.Trim().Replace("\u00A0", ""))" />
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Thông tin sản phẩm -->
+        <div class="col-lg-6">
+            <div class="product-detail-card">
+                <h1 class="product-title">@Model.TenSanPham</h1>
+                <div class="product-brand">
+                    Thương hiệu:
+                    <a href="#" class="text-decoration-none">@Model.ThuongHieu.TenThuongHieu</a>
+                </div>
+
+                <div class="product-price">
+                    @Model.GiaBan.ToString("N0")đ
+                </div>
+
+                <div class="product-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Mã sản phẩm:</span>
+                        <span class="meta-value">SP @Model.MaSanPham</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Tình trạng:</span>
+                        <span class="meta-value @(Model.SoLuongTon > 0 ? "text-success" : "text-danger")">
+                            @(Model.SoLuongTon > 0 ? "Còn hàng" : "Hết hàng")
+                        </span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Xuất xứ:</span>
+                        <span class="meta-value">@Model.XuatXu</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Trọng lượng:</span>
+                        <span class="meta-value">@Model.TrongLuong @Model.DonViTinh</span>
+                    </div>
+                </div>
+
+                <div class="quantity-selector">
+                    <span class="me-3">Số lượng:</span>
+                    <button class="quantity-btn" id="decrease-qty">-</button>
+                    <input type="text" class="quantity-input" value="1" id="product-quantity" />
+                    <button class="quantity-btn" id="increase-qty">+</button>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary btn-add-cart" id="btn-add-to-cart" data-id="@Model.MaSanPham">
+                        <i class="fas fa-shopping-cart me-2"></i> Thêm vào giỏ hàng
+                    </button>
+                    <button class="btn-buy-now">
+                        <i class="fas fa-bolt me-2"></i> Mua ngay
+                    </button>
+                    <button class="btn-wishlist">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông tin chi tiết sản phẩm -->
+    <div class="product-tabs">
+        <ul class="nav nav-tabs" id="productTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="description-tab"
+                        data-bs-toggle="tab" data-bs-target="#description" type="button" role="tab">
+                    Mô tả sản phẩm
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="ingredients-tab"
+                        data-bs-toggle="tab" data-bs-target="#ingredients" type="button" role="tab">
+                    Thành phần
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="usage-tab"
+                        data-bs-toggle="tab" data-bs-target="#usage" type="button" role="tab">
+                    Hướng dẫn sử dụng
+                </button>
+            </li>
+        </ul>
+        <div class="tab-content" id="productTabsContent">
+            <div class="tab-pane fade show active" id="description" role="tabpanel">
+                <p>@Model.MoTa</p>
+            </div>
+            <div class="tab-pane fade" id="ingredients" role="tabpanel">
+                <p>@Model.ThanhPhan</p>
+            </div>
+            <div class="tab-pane fade" id="usage" role="tabpanel">
+                <p>@Model.HuongDanSuDung</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/chiTietSanPham.js"></script>
+<script>
+    $(function(){
+        $('#btn-add-to-cart').click(function(){
+            var maSanPham = $(this).data('id');
+            var soLuong = $('#product-quantity').val() || 1;
+
+            $.post('/cart/add', { maSanPham, soLuong }, function(res){
+                if(res.success){
+                    alert('Đã thêm vào giỏ hàng! Số lượng: ' + res.count);
+                }
+            });
+        });
+    });
+    document.querySelectorAll('.btn-add-cart').forEach(btn => {
+        btn.addEventListener('click', function () {
+            const maSanPham = this.dataset.id;
+
+            fetch(`/gio-hang/add?maSanPham=${maSanPham}&soLuong=1`, {
+                method: 'GET',
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.success) {
+                    alert(`Thêm vào giỏ thành công! Tổng sản phẩm: ${data.count}`);
+                    // Bạn có thể update icon giỏ hàng ở đây
+                } else {
+                    alert('Thêm vào giỏ thất bại!');
+                }
+            })
+            .catch(err => console.error(err));
+        });
+    });
+
+</script>

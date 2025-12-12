@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Web_Cosmetic", "Web_Cosmetic\Web_Cosmetic.csproj", "{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {892F453B-609A-4EEF-A3D5-88CAF2686301}
+	EndGlobalSection
+EndGlobal

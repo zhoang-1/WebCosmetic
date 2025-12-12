@@ -1,0 +1,113 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutAuth.cshtml";
+    ViewData["Title"] = "Đăng Kí";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/Signup.css" />
+}
+<div class="container">
+    <div class="register-container">
+        <div class="row g-0">
+            <!-- Left Side - Information -->
+            <div class="col-lg-6 register-left">
+                <h2>Trở thành thành viên Innisfree Cosmetics</h2>
+                <p>Tận hưởng những ưu đãi đặc biệt và trải nghiệm mua sắm tuyệt vời cùng chúng tôi.</p>
+
+                <ul class="benefits-list">
+                    <li><i class="fas fa-gift"></i> Nhận voucher giảm giá 10% cho lần mua đầu tiên</li>
+                    <li><i class="fas fa-star"></i> Tích điểm đổi quà với mỗi đơn hàng</li>
+                    <li><i class="fas fa-bolt"></i> Ưu tiên nhận thông tin khuyến mãi sớm nhất</li>
+                    <li><i class="fas fa-shipping-fast"></i> Miễn phí vận chuyển cho đơn hàng từ 500.000đ</li>
+                    <li><i class="fas fa-birthday-cake"></i> Quà tặng sinh nhật đặc biệt</li>
+                </ul>
+
+                <div class="mt-4">
+                    <img src="https://via.placeholder.com/300x200/ffc2d9/ffffff?text=Innisfree+Rewards" alt="Ưu đãi thành viên" class="img-fluid rounded">
+                </div>
+            </div>
+
+            <!-- Right Side - Register Form -->
+            <div class="col-lg-6 register-right">
+                <div class="logo">
+                    <h1>Innisfree Cosmetics</h1>
+                    <p>Vẻ đẹp của bạn là niềm tự hào của chúng tôi</p>
+                </div>
+
+                <h3 class="mb-4">Tạo tài khoản mới</h3>
+
+                <form id="registerForm" class="registerForm" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Họ và Tên</label>
+                        <input id="hovaten" name="hovaten" type="text" class="form-control" placeholder="Nhập họ và tên" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Tên đăng nhập</label>
+                        <input id="username" name="username" type="text" class="form-control" placeholder="Nhập username" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input id="email" name="email" type="email" class="form-control" placeholder="Nhập email của bạn" required />
+                    </div>
+
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Mật khẩu</label>
+                        <input id="password" name="password" type="password" class="form-control" placeholder="Tạo mật khẩu" required />
+                        <div class="password-strength">
+                            <div class="password-strength-bar" id="passwordStrengthBar"></div>
+                        </div>
+                        <small class="form-text text-muted">Mật khẩu phải có ít nhất 8 ký tự, bao gồm chữ hoa, chữ thường và số.</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="confirmPassword" class="form-label">Xác nhận mật khẩu</label>
+                        <input type="password" class="form-control" id="confirmPassword" placeholder="Nhập lại mật khẩu" required>
+                    </div>
+
+                    <div class="form-check terms-check">
+                        <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                        <label class="form-check-label" for="agreeTerms">
+                            Tôi đồng ý với <a href="#">Điều khoản dịch vụ</a> và <a href="#">Chính sách bảo mật</a>
+                        </label>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" id="newsletter">
+                        <label class="form-check-label" for="newsletter">
+                            Đăng ký nhận bản tin khuyến mãi và sản phẩm mới
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-register">Đăng ký tài khoản</button>
+                </form>
+
+                <div class="divider">
+                    <span>Hoặc đăng ký với</span>
+                </div>
+
+                <div class="social-register">
+                    <a href="#" class="social-btn facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-btn google">
+                        <i class="fab fa-google"></i>
+                    </a>
+                    <a href="#" class="social-btn apple">
+                        <i class="fab fa-apple"></i>
+                    </a>
+                </div>
+
+                <div class="login-link">
+                    Đã có tài khoản? <a href="/account/login">Đăng nhập ngay</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/register.js?v=6" asp-append-version="true"></script>

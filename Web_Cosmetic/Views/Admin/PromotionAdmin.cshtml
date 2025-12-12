@@ -1,0 +1,237 @@
+﻿@model IEnumerable<Web_Cosmetic.Models.Entities.KhuyenMai>
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "Admin Khuyễn Mãi";
+}
+<!-- Main Content -->
+<div class="">
+
+    <!-- Promotions Header -->
+    <div class="promotions-header">
+        <div class="promotions-title">
+            <h2>Chương Trình Khuyến Mãi</h2>
+            <p class="text-muted mb-0">Hiển thị 24 chương trình khuyến mãi</p>
+        </div>
+        <div class="promotions-actions">
+            <button class="btn-admin btn-outline">
+                <i class="fas fa-download"></i> Xuất Excel
+            </button>
+            <button class="btn-admin btn-primary btn-add-km" id="btnAddKhuyenMai" data-bs-toggle="modal" data-bs-target="#addKhuyenMaiModal">
+                <i class="fas fa-plus"></i> Tạo Khuyến Mãi
+            </button>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+   
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <div class="action-card">
+            <div class="action-icon">
+                <i class="fas fa-percentage"></i>
+            </div>
+            <h4>Giảm Giá %</h4>
+            <p>Tạo mã giảm giá theo phần trăm</p>
+        </div>
+        <div class="action-card">
+            <div class="action-icon">
+                <i class="fas fa-tag"></i>
+            </div>
+            <h4>Giảm Giá Cố Định</h4>
+            <p>Giảm giá số tiền cố định</p>
+        </div>
+        <div class="action-card">
+            <div class="action-icon">
+                <i class="fas fa-shipping-fast"></i>
+            </div>
+            <h4>Miễn Phí Vận Chuyển</h4>
+            <p>Miễn phí ship cho đơn hàng</p>
+        </div>
+        <div class="action-card">
+            <div class="action-icon">
+                <i class="fas fa-gift"></i>
+            </div>
+            <h4>Quà Tặng Kèm</h4>
+            <p>Tặng quà khi mua hàng</p>
+        </div>
+    </div>
+
+    @* <!-- Filters -->
+    <div class="filters-card">
+        <div class="filter-row">
+            <div class="form-group">
+                <label class="form-label">Tìm kiếm khuyến mãi</label>
+                <input type="text" class="form-control" placeholder="Nhập tên hoặc mã khuyến mãi...">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Trạng thái</label>
+                <select class="form-select">
+                    <option>Tất cả trạng thái</option>
+                    <option>Đang diễn ra</option>
+                    <option>Sắp diễn ra</option>
+                    <option>Đã kết thúc</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Loại khuyến mãi</label>
+                <select class="form-select">
+                    <option>Tất cả loại</option>
+                    <option>Giảm giá %</option>
+                    <option>Giảm giá cố định</option>
+                    <option>Miễn phí vận chuyển</option>
+                    <option>Quà tặng</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Sắp xếp</label>
+                <select class="form-select">
+                    <option>Mới nhất</option>
+                    <option>Cũ nhất</option>
+                    <option>Hiệu quả nhất</option>
+                    <option>Sắp kết thúc</option>
+                </select>
+            </div>
+        </div>
+    </div> *@
+
+    <!-- Promotions Grid -->
+    <div class="promotions-grid" id="promotionContainer">
+        <!-- Dữ liệu sẽ được load bằng AJAX -->
+    </div>
+    <!-- Pagination -->
+    <nav aria-label="Page navigation">
+        <ul class="pagination">
+            <li class="page-item disabled">
+                <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
+                    <i class="fas fa-chevron-left"></i>
+                </a>
+            </li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item">
+                <a class="page-link" href="#">
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</div>
+
+<!-- Modal Thêm Khuyến Mãi -->
+<div class="modal fade" id="addKhuyenMaiModal"  tabindex="-1" aria-labelledby="addKhuyenMaiLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="addKhuyenMaiLabel">Thêm Khuyến Mãi</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <!-- HIDDEN INPUTS -->
+                <input type="hidden" id="km-action" value="add" />
+                <input type="hidden" id="km-id" value="" />
+
+                <form id="formAddKhuyenMai">
+
+                    <div class="mb-3">
+                        <label class="form-label">Tên Khuyến Mãi</label>
+                        <input type="text" class="form-control" name="TenKhuyenMai" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Sản Phẩm Áp Dụng</label>
+                        <select class="form-select" id="selectSanPham" name="MaSanPham" required>
+                            <option value="">-- Chọn Sản Phẩm --</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Loại Khuyến Mãi</label>
+                        <select class="form-select" name="LoaiKhuyenMai" required>
+                            <option value="">-- Chọn Loại --</option>
+                            <option value="PHANTRAM">Giảm theo %</option>
+                            <option value="TIENMAT">Giảm theo tiền</option>
+                            <option value="SANPHAM">Tặng sản phẩm</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Giá Trị</label>
+                        <input type="number" step="0.01" class="form-control" name="GiaTri" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Số Lượng</label>
+                        <input type="number" class="form-control" name="SoLuong" />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Ngày Bắt Đầu</label>
+                            <input type="date" class="form-control" name="NgayBatDau" required />
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Ngày Kết Thúc</label>
+                            <input type="date" class="form-control" name="NgayKetThuc" required />
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                <button class="btn btn-primary" id="btnSaveKhuyenMai">Lưu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="~/js/adminKhuyenMai.js"></script>
+
+
+
+
+    <script>
+        // Khi modal mở → load danh sách sản phẩm
+        document.addEventListener("DOMContentLoaded", function () {
+            const modal = document.getElementById("addKhuyenMaiModal");
+
+            modal.addEventListener("shown.bs.modal", function () {
+                loadSanPham();
+            });
+        });
+
+        function loadSanPham() {
+        fetch('/admin/get-list-san-pham')
+                .then(response => {
+                    if (!response.ok) throw new Error("Không thể tải danh sách sản phẩm");
+                    return response.json();
+                })
+                .then(data => {
+
+                    const select = document.getElementById("selectSanPham");
+                    select.innerHTML = "";
+                    select.innerHTML = `<option value="">-- Chọn Sản Phẩm --</option>`;
+
+                    data.forEach(sp => {
+                        const option = document.createElement("option");
+                        option.value = sp.maSanPham;
+                        option.textContent = sp.tenSanPham;
+                        select.appendChild(option);
+                    });
+                })
+                .catch(err => {
+                    console.error("Lỗi load sản phẩm:", err);
+                });
+        }
+</script>
+
+

@@ -1,0 +1,482 @@
+﻿@model IEnumerable<Web_Cosmetic.Models.Entities.SanPham>
+@using Web_Cosmetic.Helpers
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "Sản Phẩm Admin";
+}
+
+<div class="products-header">
+    <div class="products-title">
+        <h2>Tất Cả Sản Phẩm</h2>
+        <p class="text-muted mb-0">Hiển thị @Model.Count() sản phẩm</p>
+    </div>
+    <div class="products-actions">
+        <a href="@Url.Action("ExportToExcel", "SanPham")" class="btn-admin btn-outline">
+            <i class="fas fa-download"></i> Xuất Excel
+        </a>
+        <button class="btn-admin btn-primary" id="btnAddProduct" data-bs-toggle="modal" data-bs-target="#addProductModal">
+            <i class="fas fa-plus"></i> Thêm Sản Phẩm
+        </button>
+
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="filters-card w-100 p-2">
+    <div class="filter-row d-flex">
+        <div class="form-group w-50">
+            <label class="form-label">Tìm kiếm sản phẩm</label>
+            <input type="text" class="form-control" placeholder="Nhập tên sản phẩm..." id="searchInput">
+        </div>
+        <div class="form-group w-25">
+            <label class="form-label">Danh mục</label>
+            <select class="form-select" id="categoryFilter">
+                <option value="">Tất cả danh mục</option>
+                @foreach (var item in Model.Select(x => x.DanhMuc?.TenDanhMuc).Distinct())
+                {
+                    <option value="@item">@item</option>
+                }
+            </select>
+        </div>
+        <div class="form-group w-25">
+            <label class="form-label">Trạng thái</label>
+            <select class="form-select" id="statusFilter">
+                <option value="">Tất cả trạng thái</option>
+                <option value="active">Đang bán</option>
+                <option value="inactive">Ngừng bán</option>
+                <option value="out">Hết hàng</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Sắp xếp</label>
+            <select class="form-select" id="sortSelect">
+                <option value="newest">Mới nhất</option>
+                <option value="oldest">Cũ nhất</option>
+                <option value="price-asc">Giá tăng dần</option>
+                <option value="price-desc">Giá giảm dần</option>
+                <option value="popular">Bán chạy nhất</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<div class="table-card">
+    <div class="table-header">
+        <h3>Danh Sách Sản Phẩm</h3>
+        <div class="view-toggle">
+            <button class="view-btn active" data-view="list" title="List View">
+                <i class="fas fa-list"></i>
+            </button>
+            <button class="view-btn " data-view="grid" title="Grid View">
+                <i class="fas fa-th"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Grid View (Mặc định) -->
+
+    <!-- List View -->
+    <div class="products-list" id="listView" >
+        <div class="list-header">
+            <div class="results-count">
+                Hiển thị <strong>@Model.Count()</strong> sản phẩm
+            </div>
+            <div class="list-actions">
+                <button class="btn btn-sm btn-outline" id="selectAllBtn">
+                    <i class="fas fa-check-square"></i> Chọn tất cả
+                </button>
+                <button class="btn btn-sm btn-outline" id="bulkActionsBtn">
+                    <i class="fas fa-cog"></i> Thao tác hàng loạt
+                </button>
+            </div>
+        </div>
+
+        <div class="products-list-content">
+            @foreach (var sp in Model)
+            {
+                <div class="product-list-card d-flex align-items-center w-100" data-category="@sp.DanhMuc?.TenDanhMuc" data-status="@sp.GetProductStatusClass()">
+                    <div class="product-list-select">
+                        <input type="checkbox" class="product-checkbox" value="@sp.MaSanPham">
+                    </div>
+
+                    <div class="product-list-image ">
+                        <img src="@Url.Content(!string.IsNullOrEmpty(sp.HinhAnh) ? sp.HinhAnh : "~/images/default-product.jpg")"
+                             alt="@sp.TenSanPham"
+                             loading="lazy">
+                        <div class="product-badge @sp.GetProductStatusClass()">
+                            @sp.GetProductStatusText()
+                        </div>
+                    </div>
+
+                    <div class="product-list-info p-lg-3">
+                        <h4 class="product-list-title">@sp.TenSanPham</h4>
+                        <div class="product-list-meta">
+                            <span class="product-list-category">
+                                <i class="fas fa-tag"></i>
+                                @(sp.DanhMuc?.TenDanhMuc ?? "Chưa có danh mục")
+                            </span>
+                            <span class="product-list-sku">
+                                <i class="fas fa-barcode"></i>
+                                @(sp.SKU ?? "N/A")
+                            </span>
+                        </div>
+                        <div class="product-list-description">
+                            @(sp.MoTa?.Length > 100 ? sp.MoTa.Substring(0, 100) + "..." : sp.MoTa)
+                        </div>
+                    
+                        <div class="stat-item">
+                            <span class="stat-label">Giá bán:</span>
+                            <span class="stat-value price">@sp.GiaBan.ToString("N0") ₫</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Tồn kho:</span>
+                            <span class="stat-value stock @ProductHelpers.GetStockStatusClass(sp.SoLuongTon)">
+                                @sp.SoLuongTon
+                            </span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Đánh giá</span>
+                            <span class="stat-value rating">
+                                <i class="fas fa-star text-warning"></i>
+                                (@(sp.DanhGias?.Count() ?? 0))
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="product-list-actions">
+                        <button 
+                           class="btn btn-action btn-edit"
+                           data-id="@sp.MaSanPham">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-action btn-delete" data-id="@sp.MaSanPham">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        <button class="btn btn-action btn-preview" title="Xem trước">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Modal Thêm Sản Phẩm -->
+<div class="modal fade" id="addProductModal" tabindex="-1" aria-labelledby="addProductModalLabel">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="addProductModalLabel">Thêm Sản Phẩm Mới</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="addProductForm" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label class="form-label">Tên sản phẩm</label>
+                            <input type="text" class="form-control" name="TenSanPham" required>
+                        </div>
+
+                        <!-- Giá Nhập -->
+                        <div class="col-md-3">
+                            <label class="form-label">Giá nhập (₫)</label>
+                            <input type="text" class="form-control money" name="GiaNhap" required>
+                        </div>
+
+                        <!-- Giá bán -->
+                        <div class="col-md-3">
+                            <label class="form-label">Giá bán (₫)</label>
+                            <input type="text" class="form-control money" name="GiaBan" required>
+                        </div>
+
+                        <!-- Tồn kho -->
+                        <div class="col-md-3">
+                            <label class="form-label">Số lượng tồn</label>
+                            <input type="number" class="form-control" name="SoLuongTon" min="0" required>
+                        </div>
+
+                        <!-- Danh mục -->
+                        <div class="col-md-4">
+                            <label class="form-label">Danh mục</label>
+                            <select class="form-select" name="MaDanhMuc" id="MaDanhMuc" required>
+                                <option value="">-- Chọn danh mục --</option>
+                                @if (ViewBag.DanhMucList != null)
+                                {
+                                    foreach (var dm in ViewBag.DanhMucList)
+                                    {
+                                        <option value="@dm.MaDanhMuc">@dm.TenDanhMuc</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <!-- Thương hiệu -->
+                        <div class="col-md-4">
+                            <label class="form-label">Thương hiệu</label>
+                            <select class="form-select" name="MaThuongHieu" id="MaThuongHieu" required>
+                                <option value="">-- Chọn thương hiệu --</option>
+                                @if (ViewBag.ThuongHieuList != null)
+                                {
+                                    foreach (var th in ViewBag.ThuongHieuList)
+                                    {
+                                        <option value="@th.MaThuongHieu">@th.TenThuongHieu</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <!-- SKU -->
+                        <div class="col-md-3">
+                            <label class="form-label">SKU</label>
+                            <input type="text" class="form-control" name="SKU">
+                        </div>
+
+                        <!-- Barcode -->
+                        <div class="col-md-3">
+                            <label class="form-label">Barcode</label>
+                            <input type="text" class="form-control" name="Barcode">
+                        </div>
+
+                        <!-- Trọng lượng -->
+                        <div class="col-md-3">
+                            <label class="form-label">Trọng lượng (gram)</label>
+                            <input type="number" class="form-control" name="TrongLuong" step="0.01">
+                        </div>
+
+                        <!-- Đơn vị tính -->
+                        <div class="col-md-3">
+                            <label class="form-label">Đơn vị tính</label>
+                            <input type="text" class="form-control" name="DonViTinh">
+                        </div>
+
+                        <!-- Xuất xứ -->
+                        <div class="col-md-3">
+                            <label class="form-label">Xuất xứ</label>
+                            <input type="text" class="form-control" name="XuatXu">
+                        </div>
+
+                        <!-- Thành phần -->
+                        <div class="col-md-12">
+                            <label class="form-label">Thành phần</label>
+                            <textarea class="form-control" name="ThanhPhan" rows="2"></textarea>
+                        </div>
+
+                        <!-- Hướng dẫn sử dụng -->
+                        <div class="col-md-12">
+                            <label class="form-label">Hướng dẫn sử dụng</label>
+                            <textarea class="form-control" name="HuongDanSuDung" rows="2"></textarea>
+                        </div>
+
+                        <!-- Mô tả -->
+                        <div class="col-md-12">
+                            <label class="form-label">Mô tả sản phẩm</label>
+                            <textarea class="form-control" name="MoTa" rows="3"></textarea>
+                        </div>
+
+                        <!-- Hình ảnh -->
+                        <div class="col-md-12">
+                            <label class="form-label">Ảnh sản phẩm</label>
+                            <input type="file" class="form-control" name="HinhAnhFiles" accept="image/*" multiple id="HinhAnhFiles">
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label">Xem trước hình ảnh</label>
+                            <div id="previewImages" class="d-flex flex-wrap gap-2"></div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button class="btn btn-primary" form="addProductForm">Lưu sản phẩm</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/adminSanpham.js"></script>
+<script>
+
+      document.addEventListener("DOMContentLoaded", function() {
+        // Nút Add
+        document.getElementById('btnAddProduct').addEventListener('click', function() {
+            const form = document.getElementById('addProductForm');
+            form.reset();
+            form.removeAttribute('data-edit-id');
+            document.getElementById('addProductModalLabel').innerText = "Thêm sản phẩm mới";
+
+            const modalEl = document.getElementById("addProductModal");
+            const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+            modal.show();
+        });
+
+        // Nút Edit
+        document.addEventListener("click", function(e) {
+            const btn = e.target.closest(".btn-edit");
+            if (!btn) return;
+
+            const id = btn.getAttribute("data-id");
+            const form = document.getElementById("addProductForm");
+
+            form.setAttribute("data-edit-id", id);
+            document.getElementById('addProductModalLabel').innerText = "Cập nhật sản phẩm";
+
+            fetch(`/admin/get-san-pham/${id}`)
+                .then(res => res.json())
+                .then(data => {
+                    form.querySelector("[name='TenSanPham']").value = data.tenSanPham;
+                    form.querySelector("[name='GiaNhap']").value = data.giaNhap;
+                    form.querySelector("[name='GiaBan']").value = data.giaBan;
+                    form.querySelector("[name='SoLuongTon']").value = data.soLuongTon ?? 0;
+                    form.querySelector("[name='MaDanhMuc']").value = data.maDanhMuc;
+                    form.querySelector("[name='MaThuongHieu']").value = data.maThuongHieu;
+                    form.querySelector("[name='SKU']").value = data.sku ?? "";
+                    form.querySelector("[name='Barcode']").value = data.barcode ?? "";
+                    form.querySelector("[name='TrongLuong']").value = data.trongLuong ?? "";
+                    form.querySelector("[name='DonViTinh']").value = data.donViTinh ?? "";
+                    form.querySelector("[name='XuatXu']").value = data.xuatXu ?? "";
+                    form.querySelector("[name='ThanhPhan']").value = data.thanhPhan ?? "";
+                    form.querySelector("[name='HuongDanSuDung']").value = data.huongDanSuDung ?? "";
+                    form.querySelector("[name='MoTa']").value = data.moTa ?? "";
+                    // Hiển thị hình ảnh hiện có
+                    const preview = document.getElementById("previewImages");
+                    preview.innerHTML = ""; // xóa ảnh cũ nếu có
+                    if (data.hinhAnhList && data.hinhAnhList.length > 0) {
+                        data.hinhAnhList.forEach(imgUrl => {
+                            const img = document.createElement("img");
+                            img.src = imgUrl; // url ảnh từ server
+                            img.style.width = "100px";
+                            img.style.height = "100px";
+                            img.style.objectFit = "cover";
+                            img.classList.add("me-2", "mb-2");
+                            preview.appendChild(img);
+                        });
+                    }
+                    const modalEl = document.getElementById("addProductModal");
+                    const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+                    modal.show();
+                })
+                .catch(err => alert("Không load được dữ liệu sản phẩm: " + err));
+        });
+    });
+
+    document.getElementById('addProductForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const form = this;
+        const formData = new FormData(form);
+
+        // Kiểm tra có attribute data-edit-id hay không
+        const editId = form.getAttribute('data-edit-id');
+        let url = '/AdminProducts/Create'; // mặc định là tạo mới
+        let method = 'POST';
+
+        if (editId) {
+            url = `/admin/update-san-pham/${editId}`; // URL update
+            method = 'PUT'; // có thể là POST cũng được nếu backend chấp nhận
+        }
+
+        try {
+            const response = await fetch(url, {
+                method: method,
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                alert(editId ? "Cập nhật sản phẩm thành công!" : "Thêm sản phẩm thành công!");
+
+                // Ẩn modal nếu có
+                const modalEl = document.getElementById('addProductModal'); // đổi theo id modal của bạn
+                if (modalEl) {
+                    const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+                    modal.hide();
+                }
+
+                location.reload();
+            } else {
+                alert("Lỗi: " + data.message);
+            }
+
+        } catch (error) {
+            alert("Lỗi kết nối: " + error);
+        }
+    });
+        // Lắng nghe click nút xóa
+    document.addEventListener("click", function (e) {
+        if (e.target.closest(".btn-delete")) { // kiểm tra nếu click vào nút delete
+            const btn = e.target.closest(".btn-delete");
+            const id = btn.getAttribute("data-id");
+
+            if (!id) return;
+
+            if (confirm("Bạn có chắc muốn xóa sản phẩm này?")) {
+                fetch(`/admin/delete-san-pham/${id}`, {
+                    method: "DELETE",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "RequestVerificationToken": document.querySelector('input[name="__RequestVerificationToken"]')?.value
+                    }
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(data.message || "Xóa thành công!");
+                        // Xóa luôn thẻ sản phẩm khỏi giao diện nếu muốn
+                        const productCard = btn.closest(".product-card"); // giả sử có class này
+                        if (productCard) productCard.remove();
+                    } else {
+                        alert(data.message || "Xóa thất bại!");
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    alert("Lỗi kết nối server!");
+                });
+            }
+        }
+    });
+
+
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        fetch('/AdminProducts/GetDanhMucThuongHieu')
+            .then(res => res.json())
+            .then(data => {
+
+                const danhMucSelect = document.getElementById("MaDanhMuc");
+                const thuongHieuSelect = document.getElementById("MaThuongHieu");
+
+                // Xóa option cũ
+                danhMucSelect.innerHTML = '<option value="">-- Chọn danh mục --</option>';
+                thuongHieuSelect.innerHTML = '<option value="">-- Chọn thương hiệu --</option>';
+
+                // Danh mục
+                data.danhMucs.forEach(dm => {
+                    danhMucSelect.insertAdjacentHTML(
+                        "beforeend",
+                        `<option value="${dm.maDanhMuc}">${dm.tenDanhMuc}</option>`
+                    );
+                });
+
+                // Thương hiệu
+                data.thuongHieus.forEach(th => {
+                    thuongHieuSelect.insertAdjacentHTML(
+                        "beforeend",
+                        `<option value="${th.maThuongHieu}">${th.tenThuongHieu}</option>`
+                    );
+                });
+            });
+    });
+
+</script>

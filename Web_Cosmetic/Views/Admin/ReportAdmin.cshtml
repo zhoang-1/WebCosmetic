@@ -1,0 +1,290 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "Admin Báo Cáo";
+}
+
+<!-- Main Content -->
+<div class="">
+
+    <!-- Reports Header -->
+    <div class="reports-header">
+        <div class="reports-title">
+            <h2>Tổng Quan Báo Cáo</h2>
+            <p class="text-muted mb-0">Tháng 3, 2024</p>
+        </div>
+        <div class="reports-actions">
+            <button class="btn-admin btn-outline">
+                <i class="fas fa-download"></i> Xuất PDF
+            </button>
+            <button class="btn-admin btn-outline">
+                <i class="fas fa-print"></i> In Báo Cáo
+            </button>
+            <button class="btn-admin btn-primary">
+                <i class="fas fa-sync"></i> Làm Mới
+            </button>
+        </div>
+    </div>
+
+    <!-- Date Filter -->
+    <div class="date-filter">
+        <div class="filter-row">
+            <div class="form-group">
+                <label class="form-label">Khoảng thời gian</label>
+                <select class="form-select">
+                    <option>7 ngày qua</option>
+                    <option>30 ngày qua</option>
+                    <option selected>Tháng này</option>
+                    <option>Quý này</option>
+                    <option>Năm nay</option>
+                    <option>Tùy chỉnh</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Từ ngày</label>
+                <input type="date" class="form-control" value="2024-03-01">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Đến ngày</label>
+                <input type="date" class="form-control" value="2024-03-31">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Loại báo cáo</label>
+                <select class="form-select">
+                    <option>Tổng quan</option>
+                    <option>Doanh thu</option>
+                    <option>Đơn hàng</option>
+                    <option>Khách hàng</option>
+                    <option>Sản phẩm</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-header">
+                <div class="kpi-title">Tổng Doanh Thu</div>
+                <div class="kpi-icon revenue">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+            </div>
+            <div class="kpi-value">258.5M ₫</div>
+            <div class="kpi-change change-positive">
+                <i class="fas fa-arrow-up"></i>
+                <span>+15.2% so với tháng trước</span>
+            </div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-header">
+                <div class="kpi-title">Tổng Đơn Hàng</div>
+                <div class="kpi-icon orders">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+            </div>
+            <div class="kpi-value">1,248</div>
+            <div class="kpi-change change-positive">
+                <i class="fas fa-arrow-up"></i>
+                <span>+8.7% so với tháng trước</span>
+            </div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-header">
+                <div class="kpi-title">Khách Hàng Mới</div>
+                <div class="kpi-icon customers">
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+            <div class="kpi-value">156</div>
+            <div class="kpi-change change-positive">
+                <i class="fas fa-arrow-up"></i>
+                <span>+12.4% so với tháng trước</span>
+            </div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-header">
+                <div class="kpi-title">Sản Phẩm Bán Ra</div>
+                <div class="kpi-icon products">
+                    <i class="fas fa-box"></i>
+                </div>
+            </div>
+            <div class="kpi-value">2,845</div>
+            <div class="kpi-change change-negative">
+                <i class="fas fa-arrow-down"></i>
+                <span>-3.2% so với tháng trước</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="charts-grid">
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Doanh Thu Theo Tháng</h3>
+                <select class="form-select" style="width: auto;">
+                    <option>6 Tháng Gần Nhất</option>
+                    <option>1 Năm Gần Nhất</option>
+                </select>
+            </div>
+            <div class="chart-container">
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Phân Bổ Doanh Thu</h3>
+            </div>
+            <div class="chart-container">
+                <canvas id="revenuePieChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Charts -->
+    <div class="charts-grid">
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Đơn Hàng Theo Trạng Thái</h3>
+            </div>
+            <div class="chart-container">
+                <canvas id="ordersChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Khách Hàng Mới</h3>
+            </div>
+            <div class="chart-container">
+                <canvas id="customersChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Reports -->
+    <div class="reports-grid">
+        <div class="report-card">
+            <div class="report-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h4 class="report-title">Báo Cáo Doanh Thu Chi Tiết</h4>
+            <p class="report-description">Phân tích chi tiết doanh thu theo sản phẩm, danh mục và kênh bán hàng.</p>
+            <div class="report-actions">
+                <span class="text-muted">Cập nhật: Hôm nay</span>
+                <button class="btn-admin btn-outline">
+                    <i class="fas fa-download"></i> Tải về
+                </button>
+            </div>
+        </div>
+
+        <div class="report-card">
+            <div class="report-icon">
+                <i class="fas fa-shopping-cart"></i>
+            </div>
+            <h4 class="report-title">Báo Cáo Đơn Hàng</h4>
+            <p class="report-description">Thống kê đơn hàng theo trạng thái, phương thức thanh toán và khu vực.</p>
+            <div class="report-actions">
+                <span class="text-muted">Cập nhật: Hôm nay</span>
+                <button class="btn-admin btn-outline">
+                    <i class="fas fa-download"></i> Tải về
+                </button>
+            </div>
+        </div>
+
+        <div class="report-card">
+            <div class="report-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <h4 class="report-title">Báo Cáo Khách Hàng</h4>
+            <p class="report-description">Phân tích hành vi khách hàng, tỷ lệ quay lại và giá trị vòng đời.</p>
+            <div class="report-actions">
+                <span class="text-muted">Cập nhật: Hôm qua</span>
+                <button class="btn-admin btn-outline">
+                    <i class="fas fa-download"></i> Tải về
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Products -->
+    <div class="top-products">
+        <div class="chart-header">
+            <h3>Sản Phẩm Bán Chạy Nhất</h3>
+            <select class="form-select" style="width: auto;">
+                <option>Tháng này</option>
+                <option>Quý này</option>
+                <option>Năm nay</option>
+            </select>
+        </div>
+
+        <div class="product-list">
+            <div class="product-item">
+                <div class="product-rank">1</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Serum">
+                </div>
+                <div class="product-details">
+                    <div class="product-name">Serum Dưỡng Ẩm Chuyên Sâu</div>
+                    <div class="product-sales">Đã bán: 156 sản phẩm</div>
+                </div>
+                <div class="product-revenue">132.6M ₫</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-rank">2</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Kem chống nắng">
+                </div>
+                <div class="product-details">
+                    <div class="product-name">Kem Chống Nắng SPF 50+</div>
+                    <div class="product-sales">Đã bán: 289 sản phẩm</div>
+                </div>
+                <div class="product-revenue">121.4M ₫</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-rank">3</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Mặt nạ">
+                </div>
+                <div class="product-details">
+                    <div class="product-name">Mặt Nạ Dưỡng Ẩm Trà Xanh</div>
+                    <div class="product-sales">Đã bán: 198 sản phẩm</div>
+                </div>
+                <div class="product-revenue">55.4M ₫</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-rank">4</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1594032190457-6d3c96b53eec?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Son môi">
+                </div>
+                <div class="product-details">
+                    <div class="product-name">Son Lì Luxury Matte</div>
+                    <div class="product-sales">Đã bán: 345 sản phẩm</div>
+                </div>
+                <div class="product-revenue">110.4M ₫</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-rank">5</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Toner">
+                </div>
+                <div class="product-details">
+                    <div class="product-name">Toner Cân Bằng Da</div>
+                    <div class="product-sales">Đã bán: 178 sản phẩm</div>
+                </div>
+                <div class="product-revenue">71.2M ₫</div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Bootstrap JS Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="~/js/adminBaoCao.js"></script>

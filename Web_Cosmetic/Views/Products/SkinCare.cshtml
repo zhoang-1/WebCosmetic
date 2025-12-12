@@ -1,0 +1,119 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Sản Phẩm";
+}
+@model IEnumerable<Web_Cosmetic.Models.Entities.SanPham>
+@section Styles {
+    <link rel="stylesheet" href="~/css/sanpham.css">
+}
+<div class="container">
+    <div class="row">
+        <!-- Sidebar với danh mục và bộ lọc -->
+        <div class="col-lg-3">
+            <div class="filter-sidebar">
+                <h4 class="mb-4">Danh Mục Sản Phẩm</h4>
+                <ul class="category-list">
+                    <li><a href="#">Tất cả sản phẩm <span class="category-count">24</span></a></li>
+                    <li><a href="#">Kem dưỡng ẩm <span class="category-count">8</span></a></li>
+                    <li><a href="#">Sữa rửa mặt <span class="category-count">5</span></a></li>
+                    <li><a href="#">Mặt nạ <span class="category-count">4</span></a></li>
+                    <li><a href="#">Serum <span class="category-count">3</span></a></li>
+                    <li><a href="#">Toner <span class="category-count">2</span></a></li>
+                    <li><a href="#">Kem chống nắng <span class="category-count">2</span></a></li>
+                </ul>
+
+                <div class="filter-section">
+                    <h5 class="filter-title">Lọc Theo</h5>
+                </div>
+
+                <div class="filter-section">
+                    <h6 class="filter-title">Giá</h6>
+                    <input type="range" class="price-range" min="0" max="1000000" step="100000" value="500000">
+                    <div class="price-values">
+                        <span>0đ</span>
+                        <span>500.000đ</span>
+                        <span>1.000.000đ</span>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h6 class="filter-title">Khuyến Mãi</h6>
+                    <ul class="filter-options">
+                        <li><a href="#"><i class="fas fa-tag me-2"></i> Giảm giá</a></li>
+                        <li><a href="#"><i class="fas fa-fire me-2"></i> Bán chạy</a></li>
+                        <li><a href="#"><i class="fas fa-star me-2"></i> Sản phẩm mới</a></li>
+                    </ul>
+                </div>
+
+                <div class="filter-section">
+                    <h6 class="filter-title">Đánh Giá</h6>
+                    <ul class="filter-options">
+                        <li><a href="#"><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i> (5.0)</a></li>
+                        <li><a href="#"><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star-half-alt text-warning"></i> (4.0+)</a></li>
+                        <li><a href="#"><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="far fa-star text-warning"></i> (3.0+)</a></li>
+                    </ul>
+                </div>
+
+                <button class="filter-btn">Áp dụng bộ lọc</button>
+                <button class="reset-btn">Đặt lại bộ lọc</button>
+            </div>
+        </div>
+
+        <!-- Nội dung sản phẩm -->
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4>Tất cả sản phẩm</h4>
+                <div class="sort-options">
+                    <select class="sort-select">
+                        <option>Sắp xếp theo: Mặc định</option>
+                        <option>Giá: Thấp đến cao</option>
+                        <option>Giá: Cao đến thấp</option>
+                        <option>Đánh giá cao nhất</option>
+                        <option>Sản phẩm mới nhất</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                @foreach (var sp in Model)
+                {
+                    <div class="col-lg-4 col-md-6 mt-3">
+                        <div class="product-card position-relative">
+                            <span class="badge-new">MỚI</span>
+                            <img src="@sp.HinhAnh" alt="@sp.TenSanPham" />
+                            <div class="product-card-body">
+                                <div class="product-title">@sp.TenSanPham</div>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <span class="rating-count">(4.0/5)</span>
+                                </div>
+                                <div class="product-price">@String.Format("{0:N0}đ", sp.GiaBan)</div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Phân trang -->
+            <nav aria-label="Page navigation" class="mt-5">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Trước</a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Tiếp</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>

@@ -1,0 +1,364 @@
+﻿@model Web_Cosmetic.Models.ViewModels.KhachHangVM
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Thông Tin Cá Nhân";
+}
+
+<div class="profile-container">
+    <!-- Header với thông tin chính -->
+    <div class="profile-header">
+        <div class="header-background"></div>
+        <div class="profile-content">
+            <div class="avatar-section">
+                <div class="profile-avatar">
+                    @Model.HoTen?.Substring(0, 1).ToUpper()
+                    @if (Model.HoTen?.Split(' ').Length > 1)
+                    {
+                        <span>@Model.HoTen?.Split(' ').Last().Substring(0, 1).ToUpper()</span>
+                    }
+                </div>
+                <div class="online-status @(Model.TrangThai ? "online" : "offline")"></div>
+            </div>
+
+            <div class="profile-info">
+                <h1 class="profile-name">@Model.HoTen</h1>
+                <p class="profile-contact">
+                    <i class="fas fa-envelope"></i> @Model.Email •
+                    <i class="fas fa-phone"></i> @Model.SoDienThoai
+                </p>
+                <p class="profile-address">
+                    <i class="fas fa-map-marker-alt"></i> @(string.IsNullOrEmpty(Model.DiaChi) ? "Chưa cập nhật địa chỉ" : Model.DiaChi)
+                </p>
+
+                <div class="member-info">
+                    <span class="member-badge @Model.HangThanhVien?.ToLower()">
+                        <i class="fas fa-crown"></i> @Model.HangThanhVien
+                    </span>
+                    <span class="registration-date">
+                        <i class="fas fa-calendar-check"></i> Thành viên từ @Model.NgayDangKy.ToString("dd/MM/yyyy")
+                    </span>
+                </div>
+            </div>
+
+            <div class="profile-actions">
+                <button class="btn btn-edit">
+                    <i class="fas fa-edit"></i> Chỉnh sửa
+                </button>
+                <button class="btn btn-secondary">
+                    <i class="fas fa-download"></i> Xuất PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thống kê tổng quan -->
+    <div class="overview-stats">
+        <div class="stat-card primary">
+            <div class="stat-icon">
+                <i class="fas fa-shopping-bag"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number">@Model.TongSoHoaDon</div>
+                <div class="stat-label">Tổng đơn hàng</div>
+            </div>
+            <div class="stat-trend">
+                <i class="fas fa-chart-line"></i>
+            </div>
+        </div>
+
+        <div class="stat-card success">
+            <div class="stat-icon">
+                <i class="fas fa-coins"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number">@Model.DiemTichLuy</div>
+                <div class="stat-label">Điểm tích lũy</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: @(Math.Min(Model.DiemTichLuy / 10, 100))%"></div>
+            </div>
+        </div>
+
+        <div class="stat-card warning">
+            <div class="stat-icon">
+                <i class="fas fa-dollar-sign"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number">@Model.TongTienDaMua.ToString("N0") ₫</div>
+                <div class="stat-label">Tổng chi tiêu</div>
+            </div>
+            <div class="stat-badge">Top @(Model.TongTienDaMua > 5000000 ? "1%" : "10%")</div>
+        </div>
+
+        <div class="stat-card info">
+            <div class="stat-icon">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number">
+                    @{
+                        var months = ((DateTime.Now.Year - Model.NgayDangKy.Year) * 12) + DateTime.Now.Month - Model.NgayDangKy.Month;
+                    }
+                    @months
+                </div>
+                <div class="stat-label">Tháng tham gia</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="profile-nav">
+        <div class="nav-container">
+            <button class="nav-item active" data-tab="personal">
+                <i class="fas fa-user"></i>
+                <span>Thông Tin Cá Nhân</span>
+            </button>
+            <button class="nav-item" data-tab="orders">
+                <i class="fas fa-shopping-bag"></i>
+                <span>Đơn Hàng</span>
+                <span class="badge">@Model.TongSoHoaDon</span>
+            </button>
+            <button class="nav-item" data-tab="address">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Địa Chỉ</span>
+            </button>
+            <button class="nav-item" data-tab="security">
+                <i class="fas fa-shield-alt"></i>
+                <span>Bảo Mật</span>
+            </button>
+            <button class="nav-item" data-tab="benefits">
+                <i class="fas fa-gift"></i>
+                <span>Ưu Đãi</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="tab-content">
+        <!-- Tab Thông Tin Cá Nhân -->
+        <div class="tab-pane active" id="personal">
+            <div class="tab-grid">
+                <div class="main-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-id-card"></i> Thông Tin Cá Nhân</h3>
+                        </div>
+                        <div class="card-body">
+                            <form class="profile-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Họ và tên</label>
+                                        <input type="text" class="form-control" value="@Model.HoTen">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email</label>
+                                        <input type="email" class="form-control" value="@Model.Email">
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Số điện thoại</label>
+                                        <input type="tel" class="form-control" value="@Model.SoDienThoai">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Ngày sinh</label>
+                                        <input type="date" class="form-control"
+                                               value="@(Model.NgaySinh?.ToString("yyyy-MM-dd"))">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Địa chỉ</label>
+                                    <textarea class="form-control" rows="2">@Model.DiaChi</textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Giới tính</label>
+                                    <div class="gender-options">
+                                        <label class="gender-option @(Model.GioiTinh == "Nam" ? "active" : "")">
+                                            <input type="radio" name="gender" value="Nam" @(Model.GioiTinh == "Nam" ? "checked" : "")>
+                                            <span class="gender-label">
+                                                <i class="fas fa-mars"></i> Nam
+                                            </span>
+                                        </label>
+                                        <label class="gender-option @(Model.GioiTinh == "Nữ" ? "active" : "")">
+                                            <input type="radio" name="gender" value="Nữ" @(Model.GioiTinh == "Nữ" ? "checked" : "")>
+                                            <span class="gender-label">
+                                                <i class="fas fa-venus"></i> Nữ
+                                            </span>
+                                        </label>
+                                        <label class="gender-option @(Model.GioiTinh == "Khác" ? "active" : "")">
+                                            <input type="radio" name="gender" value="Khác" @(Model.GioiTinh == "Khác" ? "checked" : "")>
+                                            <span class="gender-label">
+                                                <i class="fas fa-transgender"></i> Khác
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-cancel">Hủy bỏ</button>
+                                    <button type="submit" class="btn btn-save">
+                                        <i class="fas fa-save"></i> Lưu thay đổi
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar">
+                    <!-- Thẻ thành viên -->
+                    <div class="card membership-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-id-card-alt"></i> Thẻ Thành Viên</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="membership-level @Model.HangThanhVien?.ToLower()">
+                                <div class="level-icon">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <div class="level-info">
+                                    <div class="level-name">@Model.HangThanhVien</div>
+                                    <div class="member-name">@Model.HoTen</div>
+                                </div>
+                            </div>
+
+                            <div class="membership-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">@Model.DiemTichLuy</div>
+                                    <div class="stat-label">Điểm tích lũy</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">
+                                        @(Model.HangThanhVien == "VIP" ? "15%" :
+                                                                                Model.HangThanhVien == "Premium" ? "10%" : "5%")
+                                    </div>
+                                    <div class="stat-label">Ưu đãi</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">
+                                        @(Model.HangThanhVien == "VIP" ? "Cao nhất" :
+                                                                                Model.HangThanhVien == "Premium" ? "Trung bình" : "Cơ bản")
+                                    </div>
+                                    <div class="stat-label">Mức độ ưu tiên</div>
+                                </div>
+                            </div>
+
+                            <div class="membership-progress">
+                                <div class="progress-info">
+                                    <span>Tiến trình thăng hạng</span>
+                                    <span>@Model.DiemTichLuy/1000 điểm</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: @(Math.Min(Model.DiemTichLuy / 10, 100))%"></div>
+                                </div>
+                                <div class="progress-labels">
+                                    <span>Basic</span>
+                                    <span>Premium</span>
+                                    <span>VIP</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trạng thái tài khoản -->
+                    <div class="card status-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-user-check"></i> Trạng Thái Tài Khoản</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="status-item @(Model.TrangThai ? "active" : "inactive")">
+                                <i class="fas fa-circle"></i>
+                                <span>@(Model.TrangThai ? "Đang hoạt động" : "Tạm ngưng")</span>
+                            </div>
+                            <div class="status-item verified">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Đã xác thực email</span>
+                            </div>
+                            <div class="status-item verified">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Đã xác thực số điện thoại</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Các tab khác -->
+        <div class="tab-pane" id="orders">
+            <div class="empty-state">
+                <i class="fas fa-shopping-bag"></i>
+                <h3>Quản lý đơn hàng</h3>
+                <p>Bạn có @Model.TongSoHoaDon đơn hàng với tổng giá trị @Model.TongTienDaMua.ToString("N0") ₫</p>
+                <button class="btn btn-primary">Xem tất cả đơn hàng</button>
+            </div>
+        </div>
+
+        <div class="tab-pane" id="address">
+            <div class="empty-state">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Quản lý địa chỉ</h3>
+                <p>@(string.IsNullOrEmpty(Model.DiaChi) ? "Chưa có địa chỉ nào" : "Địa chỉ hiện tại: " + Model.DiaChi)</p>
+                <button class="btn btn-primary">Thêm địa chỉ mới</button>
+            </div>
+        </div>
+
+        <div class="tab-pane" id="security">
+            <div class="empty-state">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Cài đặt bảo mật</h3>
+                <p>Quản lý mật khẩu và cài đặt bảo mật tài khoản</p>
+                <button class="btn btn-primary">Đổi mật khẩu</button>
+            </div>
+        </div>
+
+        <div class="tab-pane" id="benefits">
+            <div class="empty-state">
+                <i class="fas fa-gift"></i>
+                <h3>Ưu đãi thành viên</h3>
+                <p>Khám phá các ưu đãi đặc biệt dành riêng cho hạng thành viên @Model.HangThanhVien của bạn</p>
+                <button class="btn btn-primary">Xem ưu đãi</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Tab navigation functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const navItems = document.querySelectorAll('.nav-item');
+        const tabPanes = document.querySelectorAll('.tab-pane');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const targetTab = this.getAttribute('data-tab');
+
+                // Update active nav item
+                navItems.forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+
+                // Show target tab
+                tabPanes.forEach(tab => {
+                    tab.classList.remove('active');
+                    if (tab.id === targetTab) {
+                        tab.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Form submission
+        const profileForm = document.querySelector('.profile-form');
+        if (profileForm) {
+            profileForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Add form submission logic here
+                alert('Thông tin đã được cập nhật!');
+            });
+        }
+    });
+</script>

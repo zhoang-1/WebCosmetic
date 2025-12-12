@@ -1,0 +1,204 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Hoang\\LT_WEB\\BTL\\Web_Cosmetic\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}|Web_Cosmetic\\Web_Cosmetic.csproj|d:\\hoang\\lt_web\\btl\\web_cosmetic\\web_cosmetic\\views\\account\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}|Web_Cosmetic\\Web_Cosmetic.csproj|solutionrelative:web_cosmetic\\views\\account\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}|Web_Cosmetic\\Web_Cosmetic.csproj|d:\\hoang\\lt_web\\btl\\web_cosmetic\\web_cosmetic\\views\\products\\productdetail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}|Web_Cosmetic\\Web_Cosmetic.csproj|solutionrelative:web_cosmetic\\views\\products\\productdetail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}|Web_Cosmetic\\Web_Cosmetic.csproj|d:\\hoang\\lt_web\\btl\\web_cosmetic\\web_cosmetic\\views\\cart\\giohang.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}|Web_Cosmetic\\Web_Cosmetic.csproj|solutionrelative:web_cosmetic\\views\\cart\\giohang.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}|Web_Cosmetic\\Web_Cosmetic.csproj|d:\\hoang\\lt_web\\btl\\web_cosmetic\\web_cosmetic\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}|Web_Cosmetic\\Web_Cosmetic.csproj|solutionrelative:web_cosmetic\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}|Web_Cosmetic\\Web_Cosmetic.csproj|d:\\hoang\\lt_web\\btl\\web_cosmetic\\web_cosmetic\\models\\cartitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}|Web_Cosmetic\\Web_Cosmetic.csproj|solutionrelative:web_cosmetic\\models\\cartitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}|Web_Cosmetic\\Web_Cosmetic.csproj|d:\\hoang\\lt_web\\btl\\web_cosmetic\\web_cosmetic\\services\\cartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}|Web_Cosmetic\\Web_Cosmetic.csproj|solutionrelative:web_cosmetic\\services\\cartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}|Web_Cosmetic\\Web_Cosmetic.csproj|d:\\hoang\\lt_web\\btl\\web_cosmetic\\web_cosmetic\\services\\interfaces\\icartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}|Web_Cosmetic\\Web_Cosmetic.csproj|solutionrelative:web_cosmetic\\services\\interfaces\\icartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}|Web_Cosmetic\\Web_Cosmetic.csproj|d:\\hoang\\lt_web\\btl\\web_cosmetic\\web_cosmetic\\services\\interfaces\\iadminservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}|Web_Cosmetic\\Web_Cosmetic.csproj|solutionrelative:web_cosmetic\\services\\interfaces\\iadminservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}|Web_Cosmetic\\Web_Cosmetic.csproj|d:\\hoang\\lt_web\\btl\\web_cosmetic\\web_cosmetic\\services\\adminservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}|Web_Cosmetic\\Web_Cosmetic.csproj|solutionrelative:web_cosmetic\\services\\adminservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}|Web_Cosmetic\\Web_Cosmetic.csproj|d:\\hoang\\lt_web\\btl\\web_cosmetic\\web_cosmetic\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BAB2A8DD-7B4F-4712-885E-352E66E8B98C}|Web_Cosmetic\\Web_Cosmetic.csproj|solutionrelative:web_cosmetic\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:131:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Profile.cshtml",
+              "DocumentMoniker": "D:\\Hoang\\LT_WEB\\BTL\\Web_Cosmetic\\Web_Cosmetic\\Views\\Account\\Profile.cshtml",
+              "RelativeDocumentMoniker": "Web_Cosmetic\\Views\\Account\\Profile.cshtml",
+              "ToolTip": "D:\\Hoang\\LT_WEB\\BTL\\Web_Cosmetic\\Web_Cosmetic\\Views\\Account\\Profile.cshtml",
+              "RelativeToolTip": "Web_Cosmetic\\Views\\Account\\Profile.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-06T06:56:44.417Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CartItem.cs",
+              "DocumentMoniker": "D:\\Hoang\\LT_WEB\\BTL\\Web_Cosmetic\\Web_Cosmetic\\Models\\CartItem.cs",
+              "RelativeDocumentMoniker": "Web_Cosmetic\\Models\\CartItem.cs",
+              "ToolTip": "D:\\Hoang\\LT_WEB\\BTL\\Web_Cosmetic\\Web_Cosmetic\\Models\\CartItem.cs",
+              "RelativeToolTip": "Web_Cosmetic\\Models\\CartItem.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-05T22:06:00.23Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ProductDetail.cshtml",
+              "DocumentMoniker": "D:\\Hoang\\LT_WEB\\BTL\\Web_Cosmetic\\Web_Cosmetic\\Views\\Products\\ProductDetail.cshtml",
+              "RelativeDocumentMoniker": "Web_Cosmetic\\Views\\Products\\ProductDetail.cshtml",
+              "ToolTip": "D:\\Hoang\\LT_WEB\\BTL\\Web_Cosmetic\\Web_Cosmetic\\Views\\Products\\ProductDetail.cshtml",
+              "RelativeToolTip": "Web_Cosmetic\\Views\\Products\\ProductDetail.cshtml",
+              "ViewState": "AgIAAJIAAAAAAAAAAAAYwJUAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-05T22:03:18.024Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "GioHang.cshtml",
+              "DocumentMoniker": "D:\\Hoang\\LT_WEB\\BTL\\Web_Cosmetic\\Web_Cosmetic\\Views\\Cart\\GioHang.cshtml",
+              "RelativeDocumentMoniker": "Web_Cosmetic\\Views\\Cart\\GioHang.cshtml",
+              "ToolTip": "D:\\Hoang\\LT_WEB\\BTL\\Web_Cosmetic\\Web_Cosmetic\\Views\\Cart\\GioHang.cshtml",
+              "RelativeToolTip": "Web_Cosmetic\\Views\\Cart\\GioHang.cshtml",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAACcAAABLAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-05T21:51:06.565Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AdminServices.cs",
+              "DocumentMoniker": "D:\\Hoang\\LT_WEB\\BTL\\Web_Cosmetic\\Web_Cosmetic\\Services\\AdminServices.cs",
+              "RelativeDocumentMoniker": "Web_Cosmetic\\Services\\AdminServices.cs",
+              "ToolTip": "D:\\Hoang\\LT_WEB\\BTL\\Web_Cosmetic\\Web_Cosmetic\\Services\\AdminServices.cs",
+              "RelativeToolTip": "Web_Cosmetic\\Services\\AdminServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-05T21:42:48.758Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "IAdminServices.cs",
+              "DocumentMoniker": "D:\\Hoang\\LT_WEB\\BTL\\Web_Cosmetic\\Web_Cosmetic\\Services\\Interfaces\\IAdminServices.cs",
+              "RelativeDocumentMoniker": "Web_Cosmetic\\Services\\Interfaces\\IAdminServices.cs",
+              "ToolTip": "D:\\Hoang\\LT_WEB\\BTL\\Web_Cosmetic\\Web_Cosmetic\\Services\\Interfaces\\IAdminServices.cs",
+              "RelativeToolTip": "Web_Cosmetic\\Services\\Interfaces\\IAdminServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-05T21:42:44.391Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ICartService.cs",
+              "DocumentMoniker": "D:\\Hoang\\LT_WEB\\BTL\\Web_Cosmetic\\Web_Cosmetic\\Services\\Interfaces\\ICartService.cs",
+              "RelativeDocumentMoniker": "Web_Cosmetic\\Services\\Interfaces\\ICartService.cs",
+              "ToolTip": "D:\\Hoang\\LT_WEB\\BTL\\Web_Cosmetic\\Web_Cosmetic\\Services\\Interfaces\\ICartService.cs",
+              "RelativeToolTip": "Web_Cosmetic\\Services\\Interfaces\\ICartService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-05T21:42:17.461Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CartService.cs",
+              "DocumentMoniker": "D:\\Hoang\\LT_WEB\\BTL\\Web_Cosmetic\\Web_Cosmetic\\Services\\CartService.cs",
+              "RelativeDocumentMoniker": "Web_Cosmetic\\Services\\CartService.cs",
+              "ToolTip": "D:\\Hoang\\LT_WEB\\BTL\\Web_Cosmetic\\Web_Cosmetic\\Services\\CartService.cs",
+              "RelativeToolTip": "Web_Cosmetic\\Services\\CartService.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAmwBEAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-05T21:41:43.071Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Hoang\\LT_WEB\\BTL\\Web_Cosmetic\\Web_Cosmetic\\Program.cs",
+              "RelativeDocumentMoniker": "Web_Cosmetic\\Program.cs",
+              "ToolTip": "D:\\Hoang\\LT_WEB\\BTL\\Web_Cosmetic\\Web_Cosmetic\\Program.cs",
+              "RelativeToolTip": "Web_Cosmetic\\Program.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAACgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-05T21:36:42.695Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CartController.cs",
+              "DocumentMoniker": "D:\\Hoang\\LT_WEB\\BTL\\Web_Cosmetic\\Web_Cosmetic\\Controllers\\CartController.cs",
+              "RelativeDocumentMoniker": "Web_Cosmetic\\Controllers\\CartController.cs",
+              "ToolTip": "D:\\Hoang\\LT_WEB\\BTL\\Web_Cosmetic\\Web_Cosmetic\\Controllers\\CartController.cs",
+              "RelativeToolTip": "Web_Cosmetic\\Controllers\\CartController.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAAABkAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-05T21:33:38.629Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 498,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

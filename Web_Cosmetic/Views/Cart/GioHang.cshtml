@@ -1,0 +1,48 @@
+﻿@model List<Web_Cosmetic.Models.CartItem>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Giỏ Hàng";
+}
+
+<div class="cart-items">
+    @if (!Model.Any())
+    {
+        <div class="empty-cart">
+            Giỏ hàng của bạn đang trống.
+        </div>
+    }
+    else
+    {
+        @foreach (var item in Model)
+        {
+            <div class="cart-item">
+                <img src="@item.DuongDanAnh" alt="@item.TenSanPham" class="cart-item-image" />
+                <div class="cart-item-details">
+                    <h3 class="cart-item-title">@item.TenSanPham</h3>
+                    <div class="cart-item-brand">Thương hiệu: @item.ThuongHieu</div>
+                    <div class="cart-item-price">
+                        @item.GiaBan.ToString("N0")đ
+                        @if (item.GiaCu > item.GiaBan)
+                        {
+                            <span class="cart-item-old-price">@item.GiaCu.ToString("N0")đ</span>
+                            <span class="discount-badge">
+                                -@((int)((item.GiaCu - item.GiaBan) / item.GiaCu * 100))%
+                            </span>
+                        }
+                    </div>
+                    <div class="cart-item-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn decrease-btn">-</button>
+                            <input type="text" class="quantity-input" value="@item.SoLuong" />
+                            <button class="quantity-btn increase-btn">+</button>
+                        </div>
+                        <button class="remove-btn" data-id="@item.MaSanPham">
+                            <i class="fas fa-trash me-1"></i> Xóa
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

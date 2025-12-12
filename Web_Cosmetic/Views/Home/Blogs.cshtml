@@ -1,0 +1,324 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Bloger";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/Blog.css">
+}
+<!-- Blog Hero Section -->
+<section class="blog-hero">
+    <div class="container">
+        <h1>Blog Làm Đẹp</h1>
+        <p>Khám phá bí quyết làm đẹp, xu hướng mới nhất và mẹo chăm sóc da từ các chuyên gia của Beauty Cosmetics</p>
+        <div class="search-box">
+            <div class="input-group">
+                <input type="text" class="form-control" placeholder="Tìm kiếm bài viết...">
+                <button class="btn" type="button">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Blog Content -->
+<div class="blog-container">
+    <div class="container">
+        <!-- Featured Post -->
+        <div class="featured-post">
+            <div class="row g-0">
+                <div class="col-lg-6">
+                    <div class="featured-img">
+                        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Xu hướng làm đẹp 2024">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="featured-content">
+                        <span class="post-category">Xu Hướng</span>
+                        <a href="#" class="post-title">Xu Hướng Làm Đẹp Nổi Bật Năm 2024: Tối Giản Và Bền Vững</a>
+                        <div class="post-meta">
+                            <span><i class="far fa-user"></i> Nguyễn Thị Minh</span>
+                            <span><i class="far fa-calendar"></i> 15 Tháng 3, 2024</span>
+                            <span><i class="far fa-clock"></i> 5 phút đọc</span>
+                        </div>
+                        <p class="post-excerpt">Khám phá những xu hướng làm đẹp đang thống trị năm 2024, từ phong cách trang điểm tối giản đến các sản phẩm chăm sóc da bền vững. Tìm hiểu cách áp dụng những xu hướng này vào thói quen làm đẹp hàng ngày của bạn.</p>
+                        <a href="#" class="read-more">Đọc tiếp <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Main Blog Content -->
+            <div class="col-lg-8">
+                <h2 class="section-title">Bài Viết Mới Nhất</h2>
+
+                <div class="row">
+                    <!-- Blog Post 1 -->
+                    <div class="col-md-6 mb-4">
+                        <div class="blog-post">
+                            <div class="post-img">
+                                <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Chăm sóc da mùa hè">
+                            </div>
+                            <div class="post-content">
+                                <span class="post-category">Chăm Sóc Da</span>
+                                <a href="#" class="post-title">Bí Quyết Chăm Sóc Da Mùa Hè: Bảo Vệ Và Dưỡng Ẩm Hiệu Quả</a>
+                                <div class="post-meta">
+                                    <span><i class="far fa-calendar"></i> 12 Tháng 3, 2024</span>
+                                    <span><i class="far fa-clock"></i> 4 phút đọc</span>
+                                </div>
+                                <p class="post-excerpt">Mùa hè với nắng nóng và độ ẩm cao có thể gây hại cho làn da. Khám phá bí quyết chăm sóc da hiệu quả trong mùa hè này.</p>
+                                <a href="#" class="read-more">Đọc tiếp</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Blog Post 2 -->
+                    <div class="col-md-6 mb-4">
+                        <div class="blog-post">
+                            <div class="post-img">
+                                <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Thành phần mỹ phẩm">
+                            </div>
+                            <div class="post-content">
+                                <span class="post-category">Kiến Thức</span>
+                                <a href="#" class="post-title">Hiểu Rõ Về Thành Phần Mỹ Phẩm: Những Điều Cần Biết</a>
+                                <div class="post-meta">
+                                    <span><i class="far fa-calendar"></i> 8 Tháng 3, 2024</span>
+                                    <span><i class="far fa-clock"></i> 7 phút đọc</span>
+                                </div>
+                                <p class="post-excerpt">Tìm hiểu về các thành phần phổ biến trong mỹ phẩm và cách chúng hoạt động để chăm sóc làn da của bạn một cách hiệu quả nhất.</p>
+                                <a href="#" class="read-more">Đọc tiếp</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Blog Post 3 -->
+                    <div class="col-md-6 mb-4">
+                        <div class="blog-post">
+                            <div class="post-img">
+                                <img src="https://images.unsplash.com/photo-1596079890744-c1a0462d0975?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Trang điểm tự nhiên">
+                            </div>
+                            <div class="post-content">
+                                <span class="post-category">Trang Điểm</span>
+                                <a href="#" class="post-title">Hướng Dẫn Trang Điểm Tự Nhiên Cho Người Mới Bắt Đầu</a>
+                                <div class="post-meta">
+                                    <span><i class="far fa-calendar"></i> 5 Tháng 3, 2024</span>
+                                    <span><i class="far fa-clock"></i> 6 phút đọc</span>
+                                </div>
+                                <p class="post-excerpt">Từng bước hướng dẫn trang điểm tự nhiên, nhẹ nhàng phù hợp cho những ai mới làm quen với việc trang điểm hàng ngày.</p>
+                                <a href="#" class="read-more">Đọc tiếp</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Blog Post 4 -->
+                    <div class="col-md-6 mb-4">
+                        <div class="blog-post">
+                            <div class="post-img">
+                                <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Chăm sóc tóc">
+                            </div>
+                            <div class="post-content">
+                                <span class="post-category">Chăm Sóc Tóc</span>
+                                <a href="#" class="post-title">Bí Quyết Chăm Sóc Tóc Mùa Hè: Bảo Vệ Tóc Khỏi Hư Tổn</a>
+                                <div class="post-meta">
+                                    <span><i class="far fa-calendar"></i> 1 Tháng 3, 2024</span>
+                                    <span><i class="far fa-clock"></i> 5 phút đọc</span>
+                                </div>
+                                <p class="post-excerpt">Mùa hè nắng nóng có thể khiến tóc khô xơ và hư tổn. Khám phá cách chăm sóc tóc hiệu quả để giữ mái tóc luôn khỏe đẹp.</p>
+                                <a href="#" class="read-more">Đọc tiếp</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Blog Post 5 -->
+                    <div class="col-md-6 mb-4">
+                        <div class="blog-post">
+                            <div class="post-img">
+                                <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Mỹ phẩm thiên nhiên">
+                            </div>
+                            <div class="post-content">
+                                <span class="post-category">Sản Phẩm</span>
+                                <a href="#" class="post-title">Lợi Ích Của Mỹ Phẩm Thiên Nhiên: Tại Sao Nên Chọn?</a>
+                                <div class="post-meta">
+                                    <span><i class="far fa-calendar"></i> 25 Tháng 2, 2024</span>
+                                    <span><i class="far fa-clock"></i> 8 phút đọc</span>
+                                </div>
+                                <p class="post-excerpt">Tìm hiểu về những lợi ích vượt trội của mỹ phẩm thiên nhiên và lý do bạn nên chuyển sang sử dụng các sản phẩm này.</p>
+                                <a href="#" class="read-more">Đọc tiếp</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Blog Post 6 -->
+                    <div class="col-md-6 mb-4">
+                        <div class="blog-post">
+                            <div class="post-img">
+                                <img src="https://images.unsplash.com/photo-1570194065650-2c9c2bc6a636?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Quy trình skincare">
+                            </div>
+                            <div class="post-content">
+                                <span class="post-category">Chăm Sóc Da</span>
+                                <a href="#" class="post-title">Xây Dựng Quy Trình Skincare Hiệu Quả Cho Từng Loại Da</a>
+                                <div class="post-meta">
+                                    <span><i class="far fa-calendar"></i> 20 Tháng 2, 2024</span>
+                                    <span><i class="far fa-clock"></i> 10 phút đọc</span>
+                                </div>
+                                <p class="post-excerpt">Hướng dẫn chi tiết xây dựng quy trình chăm sóc da phù hợp với từng loại da: da dầu, da khô, da hỗn hợp và da nhạy cảm.</p>
+                                <a href="#" class="read-more">Đọc tiếp</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <nav aria-label="Page navigation">
+                    <ul class="pagination">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
+                                <i class="fas fa-chevron-left"></i>
+                            </a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Categories -->
+                <div class="categories-section">
+                    <h3 class="section-title">Danh Mục</h3>
+                    <ul class="category-list">
+                        <li>
+                            <a href="#">
+                                <span>Chăm Sóc Da</span>
+                                <span class="category-count">24</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>Trang Điểm</span>
+                                <span class="category-count">18</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>Chăm Sóc Tóc</span>
+                                <span class="category-count">12</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>Xu Hướng</span>
+                                <span class="category-count">15</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>Kiến Thức</span>
+                                <span class="category-count">22</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>Sản Phẩm</span>
+                                <span class="category-count">20</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Popular Posts -->
+                <div class="popular-posts">
+                    <h3 class="section-title">Bài Viết Phổ Biến</h3>
+
+                    <div class="popular-post">
+                        <div class="popular-img">
+                            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Bài viết phổ biến 1">
+                        </div>
+                        <div class="popular-content">
+                            <h4><a href="#">5 Sai Lầm Thường Gặp Khi Chăm Sóc Da Mụn</a></h4>
+                            <div class="post-meta">
+                                <span><i class="far fa-eye"></i> 2.5K</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="popular-post">
+                        <div class="popular-img">
+                            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Bài viết phổ biến 2">
+                        </div>
+                        <div class="popular-content">
+                            <h4><a href="#">Cách Chọn Kem Chống Nắng Phù Hợp Với Từng Loại Da</a></h4>
+                            <div class="post-meta">
+                                <span><i class="far fa-eye"></i> 1.8K</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="popular-post">
+                        <div class="popular-img">
+                            <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Bài viết phổ biến 3">
+                        </div>
+                        <div class="popular-content">
+                            <h4><a href="#">Review Bộ Sản Phẩm Dưỡng Trắng Da Mới Nhất</a></h4>
+                            <div class="post-meta">
+                                <span><i class="far fa-eye"></i> 1.5K</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="popular-post">
+                        <div class="popular-img">
+                            <img src="https://images.unsplash.com/photo-1570194065650-2c9c2bc6a636?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Bài viết phổ biến 4">
+                        </div>
+                        <div class="popular-content">
+                            <h4><a href="#">Bí Quyết Trang Điểm Công Sở Chuyên Nghiệp</a></h4>
+                            <div class="post-meta">
+                                <span><i class="far fa-eye"></i> 1.3K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tags -->
+                <div class="tags-section">
+                    <h3 class="section-title">Thẻ Phổ Biến</h3>
+                    <div class="tags">
+                        <a href="#" class="tag">#skincare</a>
+                        <a href="#" class="tag">#làmđẹp</a>
+                        <a href="#" class="tag">#chamsocda</a>
+                        <a href="#" class="tag">#trangđiểm</a>
+                        <a href="#" class="tag">#mỹphẩm</a>
+                        <a href="#" class="tag">#dưỡngda</a>
+                        <a href="#" class="tag">#chốnglão hóa</a>
+                        <a href="#" class="tag">#thiênnhiên</a>
+                        <a href="#" class="tag">#xu hướng</a>
+                        <a href="#" class="tag">#bíquyết</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Newsletter Section -->
+        <div class="newsletter-section">
+            <div class="newsletter-content">
+                <h3>Đăng Ký Nhận Bản Tin</h3>
+                <p>Nhận những bài viết mới nhất về làm đẹp và ưu đãi đặc biệt từ Beauty Cosmetics</p>
+                <form class="newsletter-form">
+                    <input type="email" class="form-control" placeholder="Nhập email của bạn">
+                    <button type="submit" class="btn">Đăng Ký</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
